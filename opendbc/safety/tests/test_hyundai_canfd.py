@@ -19,6 +19,8 @@ ALL_GAS_EV_HYBRID_COMBOS = [
   {"GAS_MSG": ("ACCELERATOR_ALT", "ACCELERATOR_PEDAL"), "SCC_BUS": 2, "EXTRA_SAFETY_PARAM": HyundaiSafetyFlags.HYBRID_GAS | HyundaiSafetyFlags.CAMERA_SCC},
 ]
 
+CAMERA_SCC_COMBOS = [combo for combo in ALL_GAS_EV_HYBRID_COMBOS if combo["SCC_BUS"] == 2]
+
 
 class TestHyundaiCanfdBase(hyundai_common.HyundaiButtonBase, common.CarSafetyTest, common.DriverTorqueSteeringSafetyTest, common.SteerRequestCutSafetyTest):
 
@@ -165,6 +167,46 @@ class TestHyundaiCanfdLFASteeringAltButtonsBase(TestHyundaiCanfdLFASteeringBase)
 @parameterized_class(ALL_GAS_EV_HYBRID_COMBOS)
 class TestHyundaiCanfdLFASteeringAltButtons(TestHyundaiCanfdLFASteeringAltButtonsBase):
   pass
+
+
+# ccNC cars with LFA steering and camera SCC, the camera's CCNC_0x161 cluster message is replaced
+@parameterized_class(CAMERA_SCC_COMBOS)
+class TestHyundaiCanfdLFASteeringCCNC(TestHyundaiCanfdLFASteeringBase):
+
+  TX_MSGS = [[0x12A, 0], [0x1A0, 1], [0x1CF, 0], [0x1E0, 0], [0x161, 0]]
+  RELAY_MALFUNCTION_ADDRS = {0: (0x12A, 0x1E0, 0x161)}  # LFA, LFAHDA_CLUSTER, CCNC_0x161
+  FWD_BLACKLISTED_ADDRS = {2: [0x12A, 0x1E0, 0x161]}
+
+  @classmethod
+  def setUpClass(cls):
+    if cls.__name__ == "TestHyundaiCanfdLFASteeringCCNC":
+      raise unittest.SkipTest
+    super().setUpClass()
+
+  @property
+  def SAFETY_PARAM(self):
+    return HyundaiSafetyFlags.CCNC | self.EXTRA_SAFETY_PARAM
+
+  def _ccnc_msg(self, name, bus):
+    return self.packer.make_can_msg_safety(name, bus, {})
+
+  def test_ccnc_cluster_tx(self):
+    for controls_allowed in (True, False):
+      self.safety.set_controls_allowed(controls_allowed)
+      self.assertTrue(self._tx(self._ccnc_msg("CCNC_0x161", 0)))
+      self.assertFalse(self._tx(self._ccnc_msg("CCNC_0x161", 2)))
+      # only the LFA icon is replaced, the other HUD message is forwarded as is
+      self.assertFalse(self._tx(self._ccnc_msg("CCNC_0x162", 0)))
+
+  def test_ccnc_unsupported_configs(self):
+    # ccNC is only supported with LFA steering, camera SCC, and stock longitudinal
+    gas_param = self.EXTRA_SAFETY_PARAM & ~HyundaiSafetyFlags.CAMERA_SCC
+    for param in (HyundaiSafetyFlags.LONG | HyundaiSafetyFlags.CAMERA_SCC,  # openpilot longitudinal
+                  HyundaiSafetyFlags.CANFD_LKA_STEER_MSG,  # LKA steering
+                  0):  # radar SCC
+      self.safety.set_safety_hooks(self.SAFETY_MODEL, HyundaiSafetyFlags.CCNC | gas_param | param)
+      self.safety.init_tests()
+      self.assertFalse(self._tx(self._ccnc_msg("CCNC_0x161", 0)))
 
 
 class TestHyundaiCanfdLKASteeringEV(TestHyundaiCanfdBase):

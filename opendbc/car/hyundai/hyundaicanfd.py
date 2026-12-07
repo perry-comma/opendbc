@@ -124,6 +124,14 @@ def create_lfahda_cluster(packer, CAN, enabled):
   return packer.make_can_msg("LFAHDA_CLUSTER", CAN.ECAN, values)
 
 
+def create_ccnc_cluster(packer, CAN, enabled, ccnc_cluster_msg):
+  # ccNC clusters ignore LFAHDA_CLUSTER and take the LFA icon from the camera's CCNC_0x161.
+  # Forward the camera's message unchanged except for the LFA icon; the packer sets the counter and checksum
+  values = {s: v for s, v in ccnc_cluster_msg.items() if s not in ("CHECKSUM", "COUNTER")}
+  values["LFA_ICON"] = 2 if enabled else 0
+  return packer.make_can_msg("CCNC_0x161", CAN.ECAN, values)
+
+
 def create_acc_control(packer, CAN, enabled, accel_last, accel, stopping, gas_override, set_speed, hud_control):
   jerk = 5
   jn = jerk / 50

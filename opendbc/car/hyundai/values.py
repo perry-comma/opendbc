@@ -66,6 +66,7 @@ class HyundaiSafetyFlags(IntFlag):
   CANFD_LKA_STEER_MSG_ALT = 128
   FCEV_GAS = 256
   ALT_LIMITS_2 = 512
+  CCNC = 1024
 
 
 # Hyundai/Kia/Genesis SCC (Smart Cruise Control) and steering architecture:
@@ -88,6 +89,9 @@ class HyundaiSafetyFlags(IntFlag):
 #       Disable radar (0x7d0 on ECAN) for longitudinal.
 #   - CANFD_NO_RADAR_DISABLE: Some CAN-FD cars refuse the communication control disable
 #     request (0x7F2822 'conditions not correct') — longitudinal not available.
+#   - CCNC: Facelifts with the ccNC infotainment system (e.g. Tucson 2025+). With LFA steering and
+#     camera SCC, the camera sends the cluster's LFA/SCC HUD in CCNC_0x161/CCNC_0x162 instead of
+#     LFAHDA_CLUSTER. OP forwards CCNC_0x161 with its own LFA icon. Longitudinal not yet available.
 
 class HyundaiFlags(IntFlag):
   # Dynamic Flags
@@ -149,10 +153,23 @@ class HyundaiFlags(IntFlag):
 
   HAS_BSM = 2 ** 27  # blind spot monitoring
 
+  # ccNC infotainment cars with LFA steering and camera SCC, see the architecture comment above
+  CCNC = 2 ** 28
+
 
 @dataclass
 class HyundaiCarDocs(CarDocs):
   package: str = "Smart Cruise Control (SCC)"
+  ccnc: bool = False
+
+  def init(self, CP: CarParams, all_footnotes=None):
+    # CCNC is detected from the CAN fingerprint, which the docs don't have
+    if self.ccnc:
+      CP = CP.copy()
+      CP.alphaLongitudinalAvailable = False
+      CP.openpilotLongitudinalControl = False
+      CP.pcmCruise = True
+    return super().init(CP, all_footnotes)
 
 
 @dataclass
@@ -379,6 +396,8 @@ class CAR(Platforms):
       HyundaiCarDocs("Hyundai Tucson 2023-24", "All", car_parts=CarParts.common([CarHarness.hyundai_n])),
       HyundaiCarDocs("Hyundai Tucson Hybrid 2022-24", "All", car_parts=CarParts.common([CarHarness.hyundai_n])),
       HyundaiCarDocs("Hyundai Tucson Plug-in Hybrid 2024", "All", car_parts=CarParts.common([CarHarness.hyundai_n])),
+      HyundaiCarDocs("Hyundai Tucson 2025-26", "All", car_parts=CarParts.common([CarHarness.hyundai_n]), ccnc=True),
+      HyundaiCarDocs("Hyundai Tucson Hybrid 2025-26", "All", car_parts=CarParts.common([CarHarness.hyundai_n]), ccnc=True),
     ],
     CarSpecs(wheelbase=2.756, steerRatio=13.7, tireStiffnessFactor=0.385),
   )

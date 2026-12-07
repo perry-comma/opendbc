@@ -70,6 +70,24 @@ class TestHyundaiFingerprint(unittest.TestCase):
       CP = CarInterface.get_params(CAR.HYUNDAI_SONATA, fingerprint, [], False, False, False)
       assert CP.radarUnavailable != radar
 
+  def test_ccnc_detection(self):
+    # ccNC is only detected on LFA steering, camera SCC cars, which disables longitudinal
+    for lka_steering in (True, False):
+      for ccnc in (True, False):
+        fingerprint = gen_empty_fingerprint()
+        cam_can = CanBus(None, fingerprint).CAM
+        if lka_steering:
+          fingerprint[cam_can] |= {0x50: 16}
+        if ccnc:
+          fingerprint[cam_can] |= {0x161: 32, 0x162: 32}
+        CP = CarInterface.get_params(CAR.HYUNDAI_TUCSON_4TH_GEN, fingerprint, [], True, False, False)
+        expected = ccnc and not lka_steering
+        assert bool(CP.flags & HyundaiFlags.CCNC) == expected
+        assert bool(CP.safetyConfigs[-1].safetyParam & HyundaiSafetyFlags.CCNC) == expected
+        if expected:
+          assert CP.flags & HyundaiFlags.CANFD_CAMERA_SCC
+          assert not CP.alphaLongitudinalAvailable and not CP.openpilotLongitudinalControl
+
   def test_alternate_limits(self):
     # Alternate lateral control limits, for high torque cars, verify Panda safety mode flag is set
     fingerprint = gen_empty_fingerprint()
