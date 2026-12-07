@@ -18,6 +18,7 @@ from opendbc.car.body.values import CAR as COMMA
 from opendbc.car.byd.values import CAR as BYD
 from opendbc.car.psa.values import CAR as PSA
 from opendbc.car.mg.values import CAR as MG
+from opendbc.car.mercedes.values import CAR as MERCEDES
 
 # FIXME: add routes for these cars
 non_tested_cars = [
@@ -30,6 +31,8 @@ non_tested_cars = [
   SUBARU.SUBARU_FORESTER_HYBRID,
   VOLKSWAGEN.PORSCHE_MACAN_MK1,
   HONDA.ACURA_TLX_2G,
+  MERCEDES.MERCEDES_GLE_W166,  # no route yet, port built from the K-matrix
+  MERCEDES.MERCEDES_GLS_X166,
 
   # These had their DSUs unplugged, need new routes
   # TOYOTA.LEXUS_ES  # hybrid

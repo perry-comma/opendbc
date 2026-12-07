@@ -289,6 +289,7 @@ class TestFwFingerprintTiming(unittest.TestCase):
       'rivian': 0.3,
       'psa': 0.1,
       'mg': 0.1,
+      'mercedes': 0.0,
     }
 
     total_times = 0.0

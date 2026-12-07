@@ -63,6 +63,10 @@ mg:
   - changed-files:
     - any-glob-to-any-file: 'opendbc/car/mg/**'
 
+mercedes:
+  - changed-files:
+    - any-glob-to-any-file: 'opendbc/car/mercedes/**'
+
 subaru:
   - changed-files:
     - any-glob-to-any-file: 'opendbc/car/subaru/**'

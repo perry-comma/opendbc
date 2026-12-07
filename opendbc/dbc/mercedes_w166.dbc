@@ -1,0 +1,543 @@
+VERSION ""
+
+
+NS_ :
+    CM_
+    BA_DEF_
+    BA_
+    VAL_
+
+BS_:
+
+BU_: XXX ECM EIS EPKB EPS ESP_ABR IC IGW ORC SCCM
+
+
+BO_ 3 STW_ANGL_STAT: 8 SCCM
+ SG_ StW_Angl : 5|14@0- (0.5,0) [-4096|4095.5] "deg" XXX
+ SG_ StW_AnglSpd : 21|14@0- (0.5,0) [-4096|4095.5] "deg/s" XXX
+ SG_ StW_AnglSens_Id : 35|2@0+ (1,0) [0|3] "" XXX
+ SG_ StW_AnglSens_Stat : 33|2@0+ (1,0) [0|3] "" XXX
+ SG_ MC_STW_ANGL_STAT : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_STW_ANGL_STAT : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 5 BRK_STAT: 8 ESP_ABR
+ SG_ PkBrk_Rq_SBC : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ BrkPdl_Stat : 5|2@0+ (1,0) [0|3] "" XXX
+ SG_ SPCR_Sp_Stat : 3|2@0+ (1,0) [0|3] "" XXX
+ SG_ Brk_Stat : 1|2@0+ (1,0) [0|3] "" XXX
+ SG_ FullBrk_Actv : 15|1@0+ (1,0) [0|1] "" XXX
+ SG_ EmgBrk_Actv : 14|1@0+ (1,0) [0|1] "" XXX
+ SG_ BrkIntrvntn_Actv_EPKB : 11|1@0+ (1,0) [0|1] "" XXX
+ SG_ BrkIntrvntn_Actv_AS : 10|1@0+ (1,0) [0|1] "" XXX
+ SG_ BrkIntrvntn_Actv_ESP : 8|1@0+ (1,0) [0|1] "" XXX
+ SG_ SPCR_Md_V3 : 23|4@0+ (1,0) [0|15] "" XXX
+ SG_ BrkTrq : 19|12@0+ (1,0) [0|4095] "Nm" XXX
+ SG_ TxPkPosn_Rq_SBC : 39|1@0+ (1,0) [0|1] "" XXX
+ SG_ SPCR_Veh_Immo : 38|1@0+ (1,0) [0|1] "" XXX
+ SG_ SPCR_Excpt_Rq : 37|2@0+ (1,0) [0|3] "" XXX
+ SG_ StTrq_Stat : 35|2@0+ (1,0) [0|3] "" XXX
+ SG_ ESP_Sys_Stat : 33|2@0+ (1,0) [0|3] "" XXX
+ SG_ ESP_Md : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ HSA_Sys_Flt : 45|1@0+ (1,0) [0|1] "" XXX
+ SG_ DSR_Sys_Flt : 44|1@0+ (1,0) [0|1] "" XXX
+ SG_ DSR_Actv : 43|1@0+ (1,0) [0|1] "" XXX
+ SG_ HPP_Disp_Dsabl_Rq_DSR : 42|1@0+ (1,0) [0|1] "" XXX
+ SG_ TBCC_Stat : 41|2@0+ (1,0) [0|3] "" XXX
+ SG_ MC_BRK_STAT : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ SPCR_AS_Off_Rq : 51|2@0+ (1,0) [0|3] "" XXX
+ SG_ SPCR_AS_Dsabl : 49|2@0+ (1,0) [0|3] "" XXX
+ SG_ CRC_BRK_STAT : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 14 STW_ANGLHP_STAT: 8 SCCM
+ SG_ StW_AnglHP : 5|14@0+ (1,0) [0|16383] "deg" XXX
+ SG_ StW_AnglHP_Spd : 21|14@0+ (1,0) [0|16383] "deg/s" XXX
+ SG_ StW_AnglHP_Sens_Id : 35|2@0+ (1,0) [0|3] "" XXX
+ SG_ StW_AnglHP_Sens_Stat : 33|2@0+ (1,0) [0|3] "" XXX
+ SG_ MC_STW_ANGLHP_STAT : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_STW_ANGLHP_STAT : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 41 TURN_IND: 3 EIS
+ SG_ TurnInd_Rt_On : 7|1@0+ (1,0) [0|1] "" XXX
+ SG_ TurnInd_Lt_On : 6|1@0+ (1,0) [0|1] "" XXX
+ SG_ EF_Actv : 5|1@0+ (1,0) [0|1] "" XXX
+ SG_ TurnIndTAP_Actv : 4|1@0+ (1,0) [0|1] "" XXX
+ SG_ TurnLmpOnDur : 15|8@0+ (1,0) [0|255] "ms" XXX
+ SG_ TurnInd_RR_On_Rq : 19|1@0+ (1,0) [0|1] "" XXX
+ SG_ TurnInd_RL_On_Rq : 18|1@0+ (1,0) [0|1] "" XXX
+ SG_ TurnInd_FR_On_Rq : 17|1@0+ (1,0) [0|1] "" XXX
+ SG_ TurnInd_FL_On_Rq : 16|1@0+ (1,0) [0|1] "" XXX
+
+BO_ 69 STW_ACTN_RQ: 8 SCCM
+ SG_ SpdCtrlLvrStat_Inv : 7|1@0+ (1,0) [0|1] "" XXX
+ SG_ VSL_Enbl_Rq : 6|1@0+ (1,0) [0|1] "" XXX
+ SG_ SpdCtrlLvr_Stat : 5|6@0+ (1,0) [0|63] "" XXX
+ SG_ DTR_Dist_Rq : 15|8@0+ (1,0) [0|255] "" XXX
+ SG_ WprWash_R_Sw_Posn_V2 : 23|2@0+ (1,0) [0|3] "" XXX
+ SG_ WprWashSw_Psd : 21|2@0+ (1,0) [0|3] "" XXX
+ SG_ HiBmLvr_Stat : 19|2@0+ (1,0) [0|3] "" XXX
+ SG_ TurnIndLvr_Stat : 17|2@0+ (1,0) [0|3] "" XXX
+ SG_ HrnSw_Psd : 31|2@0+ (1,0) [0|3] "" XXX
+ SG_ StW_Cond_Psd : 29|2@0+ (1,0) [0|3] "" XXX
+ SG_ StW_Cond_Flt : 27|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Lvr_Stat : 26|3@0+ (1,0) [0|7] "" XXX
+ SG_ StW_Sw07_Psd : 39|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw06_Psd : 38|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw05_Psd : 37|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw04_Psd : 36|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw03_Psd : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw02_Psd : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw01_Psd : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw00_Psd : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw15_Psd : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw14_Psd : 46|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw13_Psd : 45|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw12_Psd : 44|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw11_Psd : 43|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw10_Psd : 42|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw09_Psd : 41|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Sw08_Psd : 40|1@0+ (1,0) [0|1] "" XXX
+ SG_ MC_STW_ACTN_RQ : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ WprSw6Posn : 50|3@0+ (1,0) [0|7] "" XXX
+ SG_ CRC_STW_ACTN_RQ : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 95 BRK_STAT2: 8 ESP_ABR
+ SG_ DPC_IndMd_ESP_Stat : 7|3@0+ (1,0) [0|7] "" XXX
+ SG_ BrkTrq_D : 3|12@0+ (1,0) [0|4095] "Nm" XXX
+ SG_ ESP_Oprtn_Stat_AS : 37|4@0+ (1,0) [0|15] "" XXX
+ SG_ MC_BRK_STAT2 : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_BRK_STAT2 : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 115 SBW_RS_ISM: 8 ECM
+ SG_ TxDrvProgSw_Psd_V3 : 6|1@0+ (1,0) [0|1] "" XXX
+ SG_ TSL_Posn_P_ISM : 5|1@0+ (1,0) [0|1] "" XXX
+ SG_ TSL_MtnLk_Actv : 4|1@0+ (1,0) [0|1] "" XXX
+ SG_ TSL_Posn_ISM : 3|4@0+ (1,0) [0|15] "" XXX
+ SG_ ISM_LHOM : 15|1@0+ (1,0) [0|1] "" XXX
+ SG_ EmgPath_Enbl : 14|1@0+ (1,0) [0|1] "" XXX
+ SG_ Key_P_Enbl : 13|1@0+ (1,0) [0|1] "" XXX
+ SG_ TxPkPosn_Emg_Actv : 12|1@0+ (1,0) [0|1] "" XXX
+ SG_ SBC_Add_Dsabl_Rq_ISM : 11|1@0+ (1,0) [0|1] "" XXX
+ SG_ TxN_Posn_Rq_D : 10|1@0+ (1,0) [0|1] "" XXX
+ SG_ PkBrk_Rq_TCM : 9|2@0+ (1,0) [0|3] "" XXX
+ SG_ TSL_Angle : 23|8@0+ (1,0) [0|255] "deg" XXX
+ SG_ ISM_Temp : 31|8@0+ (1,0) [0|255] "degC" XXX
+ SG_ EmgPath_Volt : 39|8@0+ (1,0) [0|255] "V" XXX
+ SG_ TSL_ShiftLk_Stat : 47|2@0+ (1,0) [0|3] "" XXX
+ SG_ MC_SBW_RS_ISM : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ TSL_Posn_Target : 51|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_SBW_RS_ISM : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 209 STA_RS: 8 EPS
+ SG_ STA_Stat : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ StW_Trq_EPS : 5|14@0- (0.01,0) [-81.92|81.91] "Nm" XXX
+ SG_ EPS_FtWhlAngl_Offset : 23|8@0+ (1,0) [0|255] "deg" XXX
+ SG_ EPS_Force_Stat : 26|3@0+ (1,0) [0|7] "" XXX
+ SG_ EPS_StSupportRq_Stat : 39|1@0+ (1,0) [0|1] "" XXX
+ SG_ EPS_FtWhlAngl : 38|15@0+ (1,0) [0|32767] "deg" XXX
+ SG_ MC_STA_RS : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ EPS_FtWhlAngl_Stat : 49|2@0+ (1,0) [0|3] "" XXX
+ SG_ CRC_STA_RS : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 211 AS_RQ: 8 ESP_ABR
+ SG_ STA_Intrvntn_Actv_ESP : 7|1@0+ (1,0) [0|1] "" XXX
+ SG_ STA_ActvReturn_Dsbl : 2|1@0+ (1,0) [0|1] "" XXX
+ SG_ StW_Trq_Rq_STA : 1|10@0+ (1,0) [0|1023] "Nm" XXX
+ SG_ UnderStRate : 22|7@0+ (1,0) [0|127] "%" XXX
+ SG_ OvrStRate : 30|7@0+ (1,0) [0|127] "%" XXX
+ SG_ AxleRollMomentRatio_Rq : 38|7@0+ (1,0) [0|127] "%" XXX
+ SG_ WhlVF_Diff : 47|8@0+ (1,0) [0|255] "N" XXX
+ SG_ MC_AS_RQ : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_AS_RQ : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 221 EPKB_STAT: 8 EPKB
+ SG_ PkBrkSw_Stat : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ EPkBrk_Stat : 5|3@0+ (1,0) [0|7] "" XXX
+ SG_ PkBrk_Stat : 2|3@0+ (1,0) [0|7] "" XXX
+ SG_ SBC_Enbl_Rq_EPKB : 15|1@0+ (1,0) [0|1] "" XXX
+ SG_ DynBrkMd : 13|2@0+ (1,0) [0|3] "" XXX
+ SG_ BrkTrq_Rq_EPKB : 11|12@0+ (1,0) [0|4095] "Nm" XXX
+ SG_ BatCplSw_Rq_EPKB : 29|2@0+ (1,0) [0|3] "" XXX
+ SG_ TxPkPosn_Rq_EPKB : 27|2@0+ (1,0) [0|3] "" XXX
+ SG_ BrkLgt_On_Rq : 25|2@0+ (1,0) [0|3] "" XXX
+ SG_ MC_EPKB_STAT : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_EPKB_STAT : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 225 DTQ_Rq1: 8 IGW
+ SG_ CRC_DTQ_Rq1 : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ DTQ_Stat_RDU : 15|4@0+ (1,0) [0|15] "" XXX
+ SG_ SQC_DTQ_Rq1 : 11|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_AddRf_Rq : 23|12@0- (1,0) [-2048|2047] "N" XXX
+ SG_ DTQ_FtWhlAnglCtrl_Rf_GradMax : 33|10@0+ (1,0) [0|1023] "N/s" XXX
+ SG_ DTQ_RfIfc_Rq : 55|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTQ_AnglIfc_Rq : 54|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTQ_FtWhlAnglCtrl_Weight : 63|8@0+ (1,0) [0|255] "%" XXX
+
+BO_ 227 DTQ_Rq2: 8 IGW
+ SG_ CRC_DTQ_Rq2 : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ SQC_DTQ_Rq2 : 11|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_Fctr_ActvReturn : 31|6@0+ (1,0) [0|63] "%" XXX
+ SG_ DTQ_FtWhlAnglCtrl_MaxRf : 25|10@0+ (1,0) [0|1023] "N" XXX
+ SG_ DTQ_Fctr_ActvDamp : 47|6@0+ (1,0) [0|63] "%" XXX
+ SG_ DTQ_FtWhlAnglCtrl_Rf_GradMin : 41|10@0+ (1,0) [0|1023] "N/s" XXX
+ SG_ DTQ_Fctr_StSup : 63|6@0+ (1,0) [0|63] "%" XXX
+
+BO_ 229 DTQ_Rs: 8 EPS
+ SG_ CRC_DTQ_Rs : 7|8@0+ (1,0) [0|255] "" XXX
+ SG_ DTQ_Can_Stat : 15|4@0+ (1,0) [0|15] "" XXX
+ SG_ SQC_DTQ_Rs : 11|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_HandsOff_Stat_EPS : 31|2@0+ (1,0) [0|3] "" XXX
+ SG_ DTQ_HandsOff_ConfdcLvl : 29|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_FtWhlAnglCtrl_Rf_Lim : 25|10@0+ (1,0) [0|1023] "N" XXX
+ SG_ DTQ_Stat_EPS : 46|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_AddRf_Lim : 41|10@0+ (1,0) [0|1023] "N" XXX
+ SG_ DTQ_AddRf_Lim_Stat : 63|2@0+ (1,0) [0|3] "" XXX
+
+BO_ 231 DTQ_Disp_Warn_Rq_AR: 7 IGW
+ SG_ DTQ_Can_Stat_RDU : 7|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_Ctrl_Stat : 2|3@0+ (1,0) [0|7] "" XXX
+ SG_ DTQ_WarnSupp_Stat : 23|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTQ_WarnDelay_Lt : 17|10@0+ (1,0) [0|1023] "m" XXX
+ SG_ DTQ_FltMsgDisp_Rq : 45|3@0+ (1,0) [0|7] "" XXX
+ SG_ DTQ_MsgDisp_Rq_V2 : 42|3@0+ (1,0) [0|7] "" XXX
+ SG_ DTQ_Stat_Disp_Rq : 50|3@0+ (1,0) [0|7] "" XXX
+
+BO_ 261 ENG_RS3: 8 ECM
+ SG_ KickDnSw_Psd : 7|1@0+ (1,0) [0|1] "" XXX
+ SG_ PreHt_Stat : 6|1@0+ (1,0) [0|1] "" XXX
+ SG_ EngRPM : 5|14@0+ (1,0) [0|16383] "rpm" XXX
+ SG_ EngTrqMaxCorrFctr : 23|8@0+ (1,0) [0|255] "" XXX
+ SG_ AccelPdlPosn : 31|8@0+ (0.4,0) [0|102] "%" XXX
+ SG_ AccelPdlPosn_Raw : 39|8@0+ (0.4,0) [0|102] "%" XXX
+ SG_ Term61_Actv : 47|1@0+ (1,0) [0|1] "" XXX
+ SG_ AddPwrCnsmr_On_Rq : 46|1@0+ (1,0) [0|1] "" XXX
+ SG_ GenLoad : 45|6@0+ (1,0) [0|63] "%" XXX
+ SG_ MC_ENG_RS3 : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ AccelPdlPosnSens_Flt : 51|1@0+ (1,0) [0|1] "" XXX
+ SG_ EngRun_Stat : 50|3@0+ (1,0) [0|7] "" XXX
+ SG_ CRC_ENG_RS3 : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 415 IC_A1: 8 IC
+ SG_ SND_GEN_Md_Rq : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ Vprzr_DryVnTmr_Stat : 5|2@0+ (1,0) [0|3] "" XXX
+ SG_ VehSpd_Disp : 3|12@0+ (1,0) [0|4095] "km/h" XXX
+ SG_ AirTemp_Outsd_Disp : 23|8@0+ (1,0) [0|255] "degC" XXX
+ SG_ PTS_Disp_Stat_IC : 31|2@0+ (1,0) [0|3] "" XXX
+ SG_ HiBm_Enbl : 29|2@0+ (1,0) [0|3] "" XXX
+ SG_ EngShutOffTm : 27|12@0+ (1,0) [0|4095] "min" XXX
+ SG_ Odo : 47|24@0+ (1,0) [0|16777215] "km" XXX
+
+BO_ 513 WHL_STAT1: 8 ESP_ABR
+ SG_ WhlPlsCnt_FL : 7|8@0+ (1,0) [0|255] "Impulses" XXX
+ SG_ WhlPlsCnt_FR : 15|8@0+ (1,0) [0|255] "Impulses" XXX
+ SG_ WhlPlsCnt_RL : 23|8@0+ (1,0) [0|255] "Impulses" XXX
+ SG_ WhlPlsCnt_RR : 31|8@0+ (1,0) [0|255] "Impulses" XXX
+ SG_ StW_AnglOffset_ESP : 47|8@0+ (1,0) [0|255] "deg" XXX
+ SG_ MC_WHL_STAT1 : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ CRC_WHL_STAT1 : 63|8@0+ (1,0) [0|255] "" XXX
+
+BO_ 515 WHL_STAT2: 8 ESP_ABR
+ SG_ WhlDir_FL_Stat : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ WhlRPM_FL : 5|14@0+ (0.5,0) [0|8191.5] "rpm" XXX
+ SG_ WhlDir_FR_Stat : 23|2@0+ (1,0) [0|3] "" XXX
+ SG_ WhlRPM_FR : 21|14@0+ (0.5,0) [0|8191.5] "rpm" XXX
+ SG_ WhlDir_RL_Stat : 39|2@0+ (1,0) [0|3] "" XXX
+ SG_ WhlRPM_RL : 37|14@0+ (0.5,0) [0|8191.5] "rpm" XXX
+ SG_ WhlDir_RR_Stat : 55|2@0+ (1,0) [0|3] "" XXX
+ SG_ WhlRPM_RR : 53|14@0+ (0.5,0) [0|8191.5] "rpm" XXX
+
+BO_ 581 VEH_DYN_STAT: 8 ESP_ABR
+ SG_ VehYawRate_Raw : 7|16@0+ (1,0) [0|65535] "deg/s" XXX
+ SG_ VehYawRateOffset : 23|8@0+ (1,0) [0|255] "deg/s" XXX
+ SG_ VehAccel_X_Offset : 31|8@0+ (1,0) [0|255] "m/s2" XXX
+ SG_ VehAccel_X : 39|8@0+ (1,0) [0|255] "m/s2" XXX
+ SG_ VehAccel_Y : 47|8@0+ (1,0) [0|255] "m/s2" XXX
+ SG_ MC_VEH_DYN_STAT : 55|4@0+ (1,0) [0|15] "" XXX
+ SG_ VehAccel_Y_Offset : 63|8@0+ (1,0) [0|255] "m/s2" XXX
+
+BO_ 643 BODY_R1: 8 EIS
+ SG_ DrRLtch_RR_Stat : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ DrRLtch_RL_Stat : 5|2@0+ (1,0) [0|3] "" XXX
+ SG_ DrRLtch_FR_Stat : 3|2@0+ (1,0) [0|3] "" XXX
+ SG_ DrRLtch_FL_Stat : 1|2@0+ (1,0) [0|3] "" XXX
+ SG_ VTA_Alm_Actv : 13|1@0+ (1,0) [0|1] "" XXX
+ SG_ ICH_HtVn_Actv : 12|1@0+ (1,0) [0|1] "" XXX
+ SG_ EngHd_Stat : 11|2@0+ (1,0) [0|3] "" XXX
+ SG_ DL_RLtch_Stat : 9|2@0+ (1,0) [0|3] "" XXX
+ SG_ ADL_LoBm_On_Rq : 23|1@0+ (1,0) [0|1] "" XXX
+ SG_ LgtSens_Night : 22|1@0+ (1,0) [0|1] "" XXX
+ SG_ LgtSens_Flt : 21|1@0+ (1,0) [0|1] "" XXX
+ SG_ LgtSens_Tunnel : 20|1@0+ (1,0) [0|1] "" XXX
+ SG_ LgtSens_SNA : 19|1@0+ (1,0) [0|1] "" XXX
+ SG_ LgtSens_Twlgt : 18|3@0+ (1,0) [0|7] "Steps" XXX
+ SG_ WprOutsdPkPosn : 29|1@0+ (1,0) [0|1] "" XXX
+ SG_ MPkBrk_Stat : 28|1@0+ (1,0) [0|1] "" XXX
+ SG_ Term54_Actv : 27|1@0+ (1,0) [0|1] "" XXX
+ SG_ Hrn_On : 26|1@0+ (1,0) [0|1] "" XXX
+ SG_ Trlr_Stat : 25|2@0+ (1,0) [0|3] "" XXX
+ SG_ RevGr_Engg : 39|2@0+ (1,0) [0|3] "" XXX
+ SG_ LoBm_P_Rt_Flt : 37|1@0+ (1,0) [0|1] "" XXX
+ SG_ LoBm_D_Lt_Flt : 36|1@0+ (1,0) [0|1] "" XXX
+ SG_ IrLmp_P_Rt_Flt : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ IrLmp_D_Lt_Flt : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ HiBm_On : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ LoBm_On_Rq : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ AirTemp_Insd : 47|8@0+ (1,0) [0|255] "degC" XXX
+ SG_ Bckl_Sw_RM_Stat_SAM_R : 53|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_RR_Stat_SAM_R : 51|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_RL_Stat_SAM_R : 49|2@0+ (1,0) [0|3] "" XXX
+ SG_ AirTemp_Outsd : 63|8@0+ (1,0) [0|255] "degC" XXX
+
+BO_ 753 TCM_A1: 8 ECM
+ SG_ TxOilTemp : 7|8@0+ (1,0) [0|255] "degC" XXX
+ SG_ TCC_NoLoad : 15|1@0+ (1,0) [0|1] "" XXX
+ SG_ Clutch_Stat : 14|3@0+ (1,0) [0|7] "" XXX
+ SG_ TCM_LHOM : 11|1@0+ (1,0) [0|1] "" XXX
+ SG_ BasShftProg_Ok : 10|1@0+ (1,0) [0|1] "" XXX
+ SG_ DrvRst_Hi : 9|1@0+ (1,0) [0|1] "" XXX
+ SG_ TxTemp_Excess : 8|1@0+ (1,0) [0|1] "" XXX
+ SG_ TxOffRd_Actv : 23|1@0+ (1,0) [0|1] "" XXX
+ SG_ TSL_Posn_TCM : 22|3@0+ (1,0) [0|7] "" XXX
+ SG_ TxDrvProgMan_Actv : 19|1@0+ (1,0) [0|1] "" XXX
+ SG_ VehDrvProg_TCM_V2 : 18|3@0+ (1,0) [0|7] "" XXX
+ SG_ StBrk_Rq_TCM : 31|1@0+ (1,0) [0|1] "" XXX
+ SG_ PwrFreeD_Stat_TCM : 25|2@0+ (1,0) [0|3] "" XXX
+ SG_ TxDrvTrqAbsVal : 39|16@0+ (1,0) [0|65535] "Nm" XXX
+ SG_ TxOutRPM : 53|14@0+ (1,0) [0|16383] "rpm" XXX
+
+BO_ 832 EPS_STAT: 2 EPS
+ SG_ EPS_WarnDisp_Rq : 2|3@0+ (1,0) [0|7] "" XXX
+ SG_ DPC_IndMd_St_Stat : 14|3@0+ (1,0) [0|7] "" XXX
+ SG_ DTQ_Flt_Stat_EPS : 11|4@0+ (1,0) [0|15] "" XXX
+
+BO_ 885 ORC_A1: 8 ORC
+ SG_ Airbag_P_LED_On_Rq : 7|2@0+ (1,0) [0|3] "" XXX
+ SG_ COD_IndLmp_Rq : 5|2@0+ (1,0) [0|3] "" XXX
+ SG_ SRS_IndLmp_Rq : 3|2@0+ (1,0) [0|3] "" XXX
+ SG_ SRS_SrvMsg_Disp_Rq : 1|2@0+ (1,0) [0|3] "" XXX
+ SG_ KG_Sync : 14|1@0+ (1,0) [0|1] "" XXX
+ SG_ OC_P_Fast_ORC : 13|2@0+ (1,0) [0|3] "" XXX
+ SG_ OC_P_Flt_ORC : 11|1@0+ (1,0) [0|1] "" XXX
+ SG_ OC_P_ORC : 10|3@0+ (1,0) [0|7] "" XXX
+ SG_ HV_Pyrofuse_Flt : 23|1@0+ (1,0) [0|1] "" XXX
+ SG_ ORC_CrashDet_Flt : 22|1@0+ (1,0) [0|1] "" XXX
+ SG_ CSL_Sw_FP_Stat : 21|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_FP_Stat : 19|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_D_Stat : 17|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_RM_Stat : 29|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_RR_Stat : 27|2@0+ (1,0) [0|3] "" XXX
+ SG_ Bckl_Sw_RL_Stat : 25|2@0+ (1,0) [0|3] "" XXX
+ SG_ ESL_Lk_Appl_ORC : 39|2@0+ (1,0) [0|3] "" XXX
+ SG_ COD_Stat : 42|3@0+ (1,0) [0|7] "" XXX
+ SG_ SRS_DtlMsg08_Disp_Rq : 55|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg07_Disp_Rq : 54|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg06_Disp_Rq : 53|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg05_Disp_Rq : 52|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg04_Disp_Rq : 51|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg03_Disp_Rq : 50|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg02_Disp_Rq : 49|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg01_Disp_Rq : 48|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg16_Disp_Rq : 63|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg15_Disp_Rq : 62|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg14_Disp_Rq : 61|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg13_Disp_Rq : 60|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg12_Disp_Rq : 59|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg11_Disp_Rq : 58|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg10_Disp_Rq : 57|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRS_DtlMsg09_Disp_Rq : 56|1@0+ (1,0) [0|1] "" XXX
+
+BO_ 888 DTR_DISP_RQ: 8 EIS
+ SG_ DTR_Disp_On_Rq : 7|1@0+ (1,0) [0|1] "" XXX
+ SG_ SRD_Off_GPS : 6|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Beep_Rq : 5|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_IndLmp_On_Rq : 4|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_FltDisp_Rq_V2 : 3|4@0+ (1,0) [0|15] "" XXX
+ SG_ DTR_Spd_Dsr : 15|8@0+ (1,0) [0|255] "km/h" XXX
+ SG_ ObjIntrst_Dist : 23|8@0+ (1,0) [0|255] "m" XXX
+ SG_ Dist_D_Dsr : 31|8@0+ (1,0) [0|255] "m" XXX
+ SG_ DTR_Msg3_Disp_Rq : 39|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Msg2_Disp_Rq : 38|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Msg1_Disp_Rq : 37|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Enbl : 36|1@0+ (1,0) [0|1] "" XXX
+ SG_ ObjIntrst_Dtct : 35|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_SegDisp_On_Rq : 34|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Disp_Blink_Rq : 33|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_CC_Enbl : 32|1@0+ (1,0) [0|1] "" XXX
+ SG_ TargetVehSpd : 47|8@0+ (1,0) [0|255] "km/h(mph)" XXX
+ SG_ MinIndTm_Reset_Rq : 55|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Ovr_D : 54|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_Avl_Ind : 53|1@0+ (1,0) [0|1] "" XXX
+ SG_ DTR_DistWarn_Enbl : 52|1@0+ (1,0) [0|1] "" XXX
+ SG_ CMS2_FltDisp_Rq : 51|2@0+ (1,0) [0|3] "" XXX
+ SG_ AS_Actv_V3 : 49|2@0+ (1,0) [0|3] "" XXX
+ SG_ AS_MsgDisp_Rq_V4 : 60|5@0+ (1,0) [0|31] "" XXX
+
+BO_ 907 LDC_DISP_RQ: 8 ESP_ABR
+ SG_ LDC_CMS_Stat : 7|3@0+ (1,0) [0|7] "" XXX
+ SG_ LDC_CMS_MsgDisp_Rq : 4|2@0+ (1,0) [0|3] "" XXX
+ SG_ LDC_DTR_MsgDisp_Rq : 2|3@0+ (1,0) [0|7] "" XXX
+ SG_ LDC_VSL_On : 15|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_SpdUnit_Rs : 14|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_WTSL_Flt : 13|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_RadarSens_Off : 12|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_DTR_Stat : 11|4@0+ (1,0) [0|15] "" XXX
+ SG_ LDC_DTR_IndLmp_On_Rq : 23|2@0+ (1,0) [0|3] "" XXX
+ SG_ LDC_MsgDisp_TrgrRq : 21|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_MsgDisp_Rq : 20|5@0+ (1,0) [0|31] "" XXX
+ SG_ LDC_DTR_MM_Ctrl_Actv_RDU : 31|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_DTR_MLA_Ctrl_Actv_RDU : 30|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_RadarSensSoil_Disp_Rq_RDU : 26|1@0+ (1,0) [0|1] "" XXX
+ SG_ LDC_AcustWarn_Rq : 25|2@0+ (1,0) [0|3] "" XXX
+ SG_ LDC_Spd_Dsr : 39|8@0+ (1,0) [0|255] "km/h" XXX
+ SG_ LDC_Spd_Add : 47|8@0+ (1,0) [0|255] "km/h(mph)" XXX
+ SG_ LDC_Dist_Dsr : 55|8@0+ (1,0) [0|255] "m" XXX
+ SG_ LDC_Dist : 63|8@0+ (1,0) [0|255] "m" XXX
+
+CM_ BO_ 3 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 113; E2 transmitter EIS (gateway copy of SCCM frame from CAN E1)";
+CM_ BO_ 5 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 151; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+CM_ BO_ 14 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 232; E2 transmitter EIS (gateway copy of SCCM frame from CAN E1)";
+CM_ BO_ 41 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 248; E2 transmitter EIS; K-matrix frame name TIM (gateway copy of EIS frame from CAN E1)";
+CM_ BO_ 69 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 276; E2 transmitter EIS (gateway copy of SCCM frame from CAN E1)";
+CM_ BO_ 95 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 349; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+CM_ BO_ 115 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 397; E2 transmitter EIS (gateway copy of ECM frame from CAN E1)";
+CM_ BO_ 209 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 3659; E2 transmitter EPS";
+CM_ BO_ 211 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 468; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+CM_ BO_ 221 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 482; E2 transmitter EIS (gateway copy of EPKB frame from CAN E1)";
+CM_ BO_ 225 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 4748; E2 transmitter IGW";
+CM_ BO_ 227 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 4764; E2 transmitter IGW";
+CM_ BO_ 229 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 3679; E2 transmitter EPS";
+CM_ BO_ 231 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 4774; E2 transmitter IGW";
+CM_ BO_ 261 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 644; E2 transmitter EIS (gateway copy of ECM frame from CAN E1)";
+CM_ BO_ 415 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 4379; E2 transmitter IC";
+CM_ BO_ 513 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 1157; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+CM_ BO_ 515 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 1169; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+CM_ BO_ 581 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 1836; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+CM_ BO_ 643 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 2028; E2 transmitter EIS (gateway copy of EIS frame from CAN E1)";
+CM_ BO_ 753 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 2157; E2 transmitter EIS (gateway copy of ECM frame from CAN E1)";
+CM_ BO_ 832 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 3750; E2 transmitter EPS";
+CM_ BO_ 885 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 2824; E2 transmitter EIS (gateway copy of ORC frame from CAN E1)";
+CM_ BO_ 888 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 2911; E2 transmitter EIS (gateway copy of EIS frame from CAN E1)";
+CM_ BO_ 907 "Xentry 166_292_ab_2017_CHASSIS2_2017_29a line 3041; E2 transmitter EIS (gateway copy of ESP_ABR frame from CAN E1)";
+
+VAL_ 3 StW_AnglSens_Id 0 "INIT_PSBL" 1 "INIT_SELF" 2 "INIT_MUST" ;
+VAL_ 3 StW_AnglSens_Stat 0 "OK" 1 "INI" 2 "ERR" 3 "ERR_INI" ;
+VAL_ 5 PkBrk_Rq_SBC 0 "IDLE" 1 "ENGG" 2 "RELS" 3 "SNA" ;
+VAL_ 5 BrkPdl_Stat 0 "UPSTOP" 1 "PSD" 2 "NDEF2" 3 "SNA" ;
+VAL_ 5 SPCR_Sp_Stat 0 "IDLE" 1 "STOP" 2 "NDEF2" 3 "SNA" ;
+VAL_ 5 Brk_Stat 0 "IDLE" 1 "BRAKING" 2 "NDEF2" 3 "SNA" ;
+VAL_ 5 SPCR_Md_V3 0 "IDLE" 1 "HOLD" 2 "GO" 4 "SLP" 8 "SPCR_ACTV" 9 "SPCR_ACTV_HOLD" 10 "SPCR_ACTV_GO" 12 "SPCR_ACTV_SLP" 15 "SPCR_PSV" ;
+VAL_ 5 SPCR_Excpt_Rq 0 "IDLE" 1 "SPDCTRLLVR_DSABL" 2 "AS_DSABL" 3 "SPDCTRLLVR_AS_DSABLE" ;
+VAL_ 5 StTrq_Stat 0 "HOLD" 1 "RELS" 2 "UNDET" 3 "SNA" ;
+VAL_ 5 ESP_Sys_Stat 0 "ERR" 1 "NORM" 2 "DIAG" 3 "EMT" ;
+VAL_ 5 ESP_Md 0 "ON" 1 "OFF_AMG_SPORT" 2 "AMG_OFF" 3 "ESP_PSV_NA" ;
+VAL_ 5 TBCC_Stat 0 "TBCC_OFF" 1 "TBCC_ON" 2 "TBCC_REG_ACTV" 3 "SNA" ;
+VAL_ 5 SPCR_AS_Off_Rq 0 "IDLE" 1 "AS_TMP_OFF" 2 "AS_CNTS_OFF" 3 "SPCR_NA" ;
+VAL_ 5 SPCR_AS_Dsabl 0 "IDLE" 1 "AS_NOT_ENBL" 2 "AS_DSABL" 3 "SNA" ;
+VAL_ 41 TurnLmpOnDur 255 "SNA" ;
+VAL_ 69 SpdCtrlLvr_Stat 0 "IDLE" 1 "FWD" 2 "RWD" 4 "UP_2ND" 8 "DN_2ND" 16 "UP_1ST" 32 "DN_1ST" ;
+VAL_ 69 DTR_Dist_Rq 255 "SNA" ;
+VAL_ 69 WprWashSw_Psd 0 "NPSD" 1 "TIPWIPE" 2 "WASH" 3 "SNA" ;
+VAL_ 69 HiBmLvr_Stat 0 "IDLE" 1 "HIBM_ON_PSD" 2 "HIBM_FLSH_ON_PSD" 3 "SNA" ;
+VAL_ 69 TurnIndLvr_Stat 0 "IDLE" 1 "LEFT" 2 "RIGHT" 3 "SNA" ;
+VAL_ 69 HrnSw_Psd 0 "NPSD" 1 "PSD" 2 "NDEF2" 3 "SNA" ;
+VAL_ 69 StW_Cond_Psd 0 "NPSD" 1 "UP" 2 "DOWN" 3 "SNA" ;
+VAL_ 69 StW_Lvr_Stat 0 "NPSD" 1 "STW_UP" 2 "STW_DOWN" 3 "STW_FWD" 4 "STW_BACK" ;
+VAL_ 69 WprSw6Posn 0 "OFF" 1 "INTERVAL1" 2 "INTERVAL2" 3 "INTERVAL3" 4 "INTERVAL4" 5 "STAGE1" 6 "STAGE2" 7 "SNA" ;
+VAL_ 95 ESP_Oprtn_Stat_AS 0 "NORM" 1 "INIT" 2 "DIAG" 3 "EMT" 4 "TBCC" 5 "FLT" 6 "CTRL_ACTV" 7 "AMG_OFF" 8 "OFF_AMG_SPORT" 15 "SNA" ;
+VAL_ 115 TSL_Posn_ISM 5 "D" 6 "N" 7 "R" 8 "P" 9 "PLUS" 10 "MINUS" 11 "N_ZW_D" 12 "R_ZW_N" 13 "P_ZW_R" 15 "SNA" ;
+VAL_ 115 PkBrk_Rq_TCM 0 "IDLE" 1 "ENGG" 2 "RELS" 3 "SNA" ;
+VAL_ 115 TSL_Angle 255 "SNA" ;
+VAL_ 115 ISM_Temp 255 "SNA" ;
+VAL_ 115 EmgPath_Volt 255 "SNA" ;
+VAL_ 115 TSL_ShiftLk_Stat 0 "IDLE" 1 "NACTV" 2 "ACTV" 3 "SNA" ;
+VAL_ 115 TSL_Posn_Target 0 "IDLE" 5 "D" 6 "N" 7 "R" 8 "P" 15 "SNA" ;
+VAL_ 209 STA_Stat 0 "STA_TMP_OFF" 1 "STA_AVL" 2 "NDEF2" 3 "SNA" ;
+VAL_ 209 EPS_Force_Stat 0 "EPS_FORCELESS" 1 "EPS_ACTIVE" 2 "EPS_INIT" 7 "SNA" ;
+VAL_ 211 UnderStRate 127 "SNA" ;
+VAL_ 211 OvrStRate 127 "SNA" ;
+VAL_ 211 WhlVF_Diff 255 "SNA" ;
+VAL_ 221 PkBrkSw_Stat 0 "IDLE" 1 "ENGG" 2 "RELS" 3 "SNA" ;
+VAL_ 221 EPkBrk_Stat 0 "ERR" 1 "NORM" 2 "DIAG" 3 "INIT" 4 "PART" 5 "NO_ENGG" 6 "NDEF6" 7 "SNA" ;
+VAL_ 221 PkBrk_Stat 0 "NO_END_POSN" 1 "INC" 2 "DEC" 3 "ENGG" 4 "RELS" 5 "NDEF5" 6 "NDEF6" 7 "SNA" ;
+VAL_ 221 DynBrkMd 0 "IDLE" 1 "ESP_SBC" 2 "EPKB" 3 "SNA" ;
+VAL_ 221 BatCplSw_Rq_EPKB 0 "IDLE" 1 "CLOSE" 2 "NDEF2" 3 "SNA" ;
+VAL_ 221 TxPkPosn_Rq_EPKB 0 "IDLE" 1 "P_ENGG" 2 "NDEF2" 3 "SNA" ;
+VAL_ 221 BrkLgt_On_Rq 0 "OFF" 1 "ON" 2 "NDEF2" 3 "SNA" ;
+VAL_ 225 DTQ_Stat_RDU 0 "NDEF0" 1 "DTQ_OFF" 2 "DTQ_READY" 3 "DTQ_STEER" 4 "DTQ_LCK" 15 "SNA" ;
+VAL_ 227 DTQ_Fctr_ActvDamp 63 "SNA" ;
+VAL_ 227 DTQ_Fctr_StSup 63 "SNA" ;
+VAL_ 229 DTQ_Can_Stat 0 "NO_CAN" 1 "REV_GR" 2 "TMP_OFF_NO_STSUP" 3 "TMP_OFF_REJECT" 4 "TMP_OFF_DERATE" 5 "TMP_OFF_VEHSPD_SIGNAL" 6 "TMP_OFF_STRACKPOS_SIGNAL" 7 "TMP_OFF_OTHER_SIGNAL" 8 "TMP_OFF_TMP_ERR" 9 "TMP_OFF_SSA_STOP" 10 "NDEF10" 11 "NDEF11" 12 "NDEF12" 13 "NDEF13" 14 "TMP_OFF_OTHER" 15 "SNA" ;
+VAL_ 229 DTQ_Stat_EPS 0 "NDEF0" 1 "EPS_OFF" 2 "EPS_RDY" 3 "EPS_ANGL_STEER" 4 "EPS_RF_STEER" 5 "EPS_RF_ANGL_STEER" 6 "EPS_LK" 7 "EPS_CAN" 8 "EPS_RAMP_CAN" 9 "EPS_RAMP_LK" 15 "SNA" ;
+VAL_ 231 DTQ_Can_Stat_RDU 0 "IDLE" 1 "CAN_OVRSTEER_DRV" 2 "CAN_DRV_ACTVTY" 3 "CAN_HNDS_OFF" 4 "CAN_IND" 5 "CAN_ACTV_SAFE_ACTV" 6 "CAN_SYSERR" 7 "NDEF7" 8 "NDEF8" 9 "NDEF9" 10 "NDEF10" 11 "NDEF11" 12 "NDEF12" 13 "NDEF13" 14 "NDEF14" 15 "SNA" ;
+VAL_ 231 DTQ_Ctrl_Stat 0 "DTQ_OFF" 1 "DTQ_ON_NOCORR" 2 "DTQ_ON_CORR" 3 "DTQ_ON_CORR_CAN" 4 "DTQ_SYSERR" 5 "NDEF5" 7 "SNA" ;
+VAL_ 231 DTQ_WarnSupp_Stat 0 "OFF_SPD" 1 "WARN_RDY" 2 "DRV_ACTV" 3 "DRV_ACTV_DELAY" 4 "DRV_DISTRACTN" 5 "TURN" 6 "TURN_DELAY" 7 "WARN" 8 "WARN_DELAY" 9 "SYS_ACTV" 15 "SNA" ;
+VAL_ 231 DTQ_FltMsgDisp_Rq 0 "IDLE" 1 "DTQ_TMP_OFF" 2 "DTQ_DFCTV" 3 "DTQ_LOCK" 7 "SNA" ;
+VAL_ 231 DTQ_MsgDisp_Rq_V2 0 "IDLE" 1 "HANDS_OFF" 2 "DTQ_PSV" 3 "DRV_CTRL" 4 "DTQ_OFF" 5 "DTQ_ON" 7 "SNA" ;
+VAL_ 231 DTQ_Stat_Disp_Rq 0 "DTQ_OFF" 1 "DTQ_ON" 2 "DTQ_RDY_LKAS" 3 "DTQ_RDY_LOF" 4 "DTQ_DEF" 5 "DTQ_ON_Attention" 6 "DTQ_OFF_RADAR_GPS" 7 "SNA" ;
+VAL_ 261 EngTrqMaxCorrFctr 255 "SNA" ;
+VAL_ 261 AccelPdlPosn 255 "SNA" ;
+VAL_ 261 AccelPdlPosn_Raw 255 "SNA" ;
+VAL_ 261 GenLoad 63 "SNA" ;
+VAL_ 261 EngRun_Stat 0 "STOP" 1 "START" 2 "IDLE_UNSTBL" 3 "IDLE_STBL" 4 "UNLIMITED" 5 "LIMITED" 6 "NDEF6" 7 "SNA" ;
+VAL_ 415 SND_GEN_Md_Rq 0 "OFF" 1 "ON" 2 "ERROR" 3 "SNA" ;
+VAL_ 415 PTS_Disp_Stat_IC 0 "OK" 1 "TIMEOUT" 2 "FATAL" 3 "SNA" ;
+VAL_ 415 HiBm_Enbl 0 "DSABL" 1 "ENBL" 2 "NDEF2" 3 "SNA" ;
+VAL_ 415 Odo 254 "INVLD" 255 "SNA" ;
+VAL_ 513 WhlPlsCnt_FL 255 "SNA" ;
+VAL_ 513 WhlPlsCnt_FR 255 "SNA" ;
+VAL_ 513 WhlPlsCnt_RL 255 "SNA" ;
+VAL_ 513 WhlPlsCnt_RR 255 "SNA" ;
+VAL_ 515 WhlDir_FL_Stat 0 "VOID" 1 "FORWARD" 2 "BACKWARD" 3 "SNA" ;
+VAL_ 515 WhlDir_FR_Stat 0 "VOID" 1 "FORWARD" 2 "BACKWARD" 3 "SNA" ;
+VAL_ 515 WhlDir_RL_Stat 0 "VOID" 1 "FORWARD" 2 "BACKWARD" 3 "SNA" ;
+VAL_ 515 WhlDir_RR_Stat 0 "VOID" 1 "FORWARD" 2 "BACKWARD" 3 "SNA" ;
+VAL_ 581 VehYawRateOffset 255 "SNA" ;
+VAL_ 581 VehAccel_X_Offset 255 "SNA" ;
+VAL_ 581 VehAccel_X 255 "SNA" ;
+VAL_ 581 VehAccel_Y 255 "SNA" ;
+VAL_ 581 VehAccel_Y_Offset 255 "SNA" ;
+VAL_ 643 DrRLtch_RR_Stat 0 "NDEF0" 1 "CLS" 2 "OPN" 3 "SNA" ;
+VAL_ 643 DrRLtch_RL_Stat 0 "NDEF0" 1 "CLS" 2 "OPN" 3 "SNA" ;
+VAL_ 643 DrRLtch_FR_Stat 0 "NDEF0" 1 "CLS" 2 "OPN" 3 "SNA" ;
+VAL_ 643 DrRLtch_FL_Stat 0 "NDEF0" 1 "CLS" 2 "OPN" 3 "SNA" ;
+VAL_ 643 EngHd_Stat 0 "NDEF0" 1 "CLS" 2 "OPN" 3 "SNA" ;
+VAL_ 643 DL_RLtch_Stat 0 "NDEF0" 1 "CLS" 2 "OPN" 3 "SNA" ;
+VAL_ 643 Trlr_Stat 0 "NONE" 1 "OK" 2 "NDEF2" 3 "SNA" ;
+VAL_ 643 RevGr_Engg 0 "DISENGG" 1 "ENGG" 2 "NDEF2" 3 "SNA" ;
+VAL_ 643 AirTemp_Insd 255 "SNA" ;
+VAL_ 643 AirTemp_Outsd 254 "INIT" 255 "SNA" ;
+VAL_ 753 TxOilTemp 255 "SNA" ;
+VAL_ 753 Clutch_Stat 0 "NDEF0" 1 "ENGG" 2 "DISENGG" 3 "PRE_DISENGG" 4 "SLIP" 5 "SLIP_ENGG_OR_SYNC_DRV_AW" 6 "DISENGG_SLIP" 7 "NDEF7" ;
+VAL_ 753 TSL_Posn_TCM 0 "P" 1 "R" 2 "N" 4 "D" 7 "SNA" ;
+VAL_ 753 VehDrvProg_TCM_V2 0 "SPORT" 1 "COMFORT" 2 "SPORT_PLUS" 3 "MANUAL" 4 "ECO" 5 "NDEF5" 6 "OFFROAD" 7 "SNA" ;
+VAL_ 753 PwrFreeD_Stat_TCM 0 "SAIL_DSBL" 1 "SAIL_ENBL" 2 "SAIL_TRANS_ACTV" 3 "SAIL_ACTV" ;
+VAL_ 832 EPS_WarnDisp_Rq 0 "IDLE" 1 "EHPS_FLT" 2 "EPS_FLT" 3 "EPS_WARN" 4 "EPS_FLT_STOP" 7 "SNA" ;
+VAL_ 832 DPC_IndMd_St_Stat 0 "INIT" 1 "COMFORT" 2 "SPORT" 3 "SPORTPLUS" 4 "NDEF4" 5 "NDEF5" 6 "NDEF6" 7 "SNA" ;
+VAL_ 832 DTQ_Flt_Stat_EPS 0 "NOT_LK" 1 "COMM_FLT" 2 "PLAUS_CHK" 3 "EPS_FLT" 4 "OTHER_FLT" 15 "SNA" ;
+VAL_ 885 COD_IndLmp_Rq 0 "OFF" 1 "CONT" 2 "BLINK" 3 "SNA" ;
+VAL_ 885 SRS_IndLmp_Rq 0 "OFF" 1 "CONT" 2 "BLINK" 3 "SNA" ;
+VAL_ 885 OC_P_Fast_ORC 0 "PSG_PRESENT" 1 "PSG_ABSENT" 2 "FAULT" 3 "SNA" ;
+VAL_ 885 OC_P_ORC 0 "CLASS0" 1 "CLASS1" 2 "CLASS2" 3 "CLASS3" 4 "CLASS4" 7 "SNA" ;
+VAL_ 885 CSL_Sw_FP_Stat 0 "CSL_NO" 1 "CSL_DET" 2 "CSL_FLT" 3 "SNA" ;
+VAL_ 885 Bckl_Sw_FP_Stat 0 "OK" 1 "NOT" 2 "FLT" 3 "SNA" ;
+VAL_ 885 Bckl_Sw_D_Stat 0 "OK" 1 "NOT" 2 "FLT" 3 "SNA" ;
+VAL_ 885 Bckl_Sw_RM_Stat 0 "OK" 1 "NOT" 2 "FLT" 3 "SNA" ;
+VAL_ 885 Bckl_Sw_RR_Stat 0 "OK" 1 "NOT" 2 "FLT" 3 "SNA" ;
+VAL_ 885 Bckl_Sw_RL_Stat 0 "OK" 1 "NOT" 2 "FLT" 3 "SNA" ;
+VAL_ 885 ESL_Lk_Appl_ORC 0 "DEFAULT" 1 "LK_COND_OK" 2 "LK_ACTIVE" 3 "SNA" ;
+VAL_ 885 COD_Stat 0 "NO_SEAT" 1 "FWD" 2 "RWD" 4 "WRONG_POS" 6 "FLT" 7 "SNA" ;
+VAL_ 888 DTR_FltDisp_Rq_V2 0 "OK" 1 "TMP_OFF" 2 "DTR_DEF" 3 "DTR_VSL_DEF" 4 "OFF_GPS" 5 "DSR_DEF" 6 "TMP_OFF_DSR_DEF" 7 "DTR_DSR_DEF" 8 "DTR_VSL_DSR_DEF" 10 "RPT_TMP_OFF" 11 "RPT_DTR_DEF" 12 "RPT_DTR_VSL_DEF" 13 "RPT_RS_OFF" 14 "RPT_DSR_DEF" 15 "RPT_RS_OFF_GPS" ;
+VAL_ 888 DTR_Spd_Dsr 255 "SNA" ;
+VAL_ 888 ObjIntrst_Dist 255 "SNA" ;
+VAL_ 888 Dist_D_Dsr 255 "SNA" ;
+VAL_ 888 TargetVehSpd 255 "SNA" ;
+VAL_ 888 CMS2_FltDisp_Rq 0 "IDLE" 1 "CMS2_TMP_NA" 2 "CMS2_NA" ;
+VAL_ 888 AS_Actv_V3 0 "IDLE" 1 "NDEF1" 2 "ADTR_ACTV" 3 "DSR_ACTV" ;
+VAL_ 888 AS_MsgDisp_Rq_V4 0 "BASIC" 1 "DSR_ON" 2 "DSR_OFF" 3 "DSR_OFF_BEEP" 4 "DSR_NA_SPD" 5 "DSR_NO_LMT" ;
+VAL_ 907 LDC_CMS_Stat 0 "CMS_OFF" 1 "CMS_ON" 2 "CMS_DEF" 3 "CMS_OFF_GPS" 4 "CMS_OFF_RADAR" 7 "SNA" ;
+VAL_ 907 LDC_DTR_Stat 0 "DTR_CC_OFF" 1 "DTR_ON" 2 "DTR_DEF" 3 "DTR_OFF_GPS" 4 "DTR_OFF_RADAR" 5 "DTR_PSV" 6 "CC_ON" 7 "CC_DEF" 8 "CC_OVRRUN" 15 "SNA" ;
+VAL_ 907 LDC_MsgDisp_Rq 0 "IDLE" 1 "MSG1_24B_250" 2 "MSG2_24E_24F" 3 "MSG3_1ED" 4 "MSG4_24E_252" 5 "MSG5_24C_251" 6 "MSG6_365_386" 7 "MSG7_381_37F" 8 "MSG8_369_367" 9 "MSG9_3AD" 10 "MSG10_38A" 11 "MSG11_1F8" 12 "MSG12" 13 "MSG13_246" 14 "MSG14_247" 15 "MSG15" 16 "MSG16_249" 17 "MSG17_1F7" 18 "MSG18_445" 19 "MSG19_24A" 20 "MSG20_366_36A" 21 "MSG21" 22 "MSG22" 23 "MSG23" 24 "MSG24" 25 "MSG25" 26 "MSG26" 31 "SNA" ;
+VAL_ 907 LDC_AcustWarn_Rq 0 "IDLE" 1 "CONT" 2 "NDEF2" 3 "SNA" ;
+VAL_ 907 LDC_Spd_Dsr 251 "END" 252 "WTSL" 253 "SEG_RING_NOT_VSBL" 254 "NDEF254" 255 "SNA" ;
+VAL_ 907 LDC_Spd_Add 251 "END" 252 "WTSL" 253 "SEG_RING_NOT_VSBL" 254 "NDEF254" 255 "SNA" ;
+VAL_ 907 LDC_Dist_Dsr 255 "SNA" ;
+VAL_ 907 LDC_Dist 151 "IDLE_STAR1_172_231" 254 "IDLE" 255 "SNA" ;
