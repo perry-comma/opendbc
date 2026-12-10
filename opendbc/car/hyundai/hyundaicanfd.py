@@ -35,7 +35,7 @@ class CanBus(CanBusBase):
     return self._cam
 
 
-def create_steering_messages(packer, CP, CAN, enabled, lat_active, apply_torque):
+def create_steering_messages(packer, CP, CAN, enabled, lat_active, apply_torque, apply_angle=0.0, angle_torque_gain=0.0):
   values = {
     "LKA_OptUsmSta": 2,
     "LKA_SysIndReq": 2 if enabled else 1,
@@ -46,6 +46,19 @@ def create_steering_messages(packer, CP, CAN, enabled, lat_active, apply_torque)
     "LKA_RcgSta": 0,
     "Damping_Gain": 100,  # can potentially tuned for better perf [3, 200]
   }
+
+  if CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING:
+    # the torque interface is unused, matching the stock camera's LKAS_ALT while it steers
+    values |= {
+      "LKA_OptUsmSta": 0,
+      "StrTqReqVal": 0,
+      "ActToiSta": 0,
+      "Damping_Gain": 0,
+      "LKA_RcgSta": 3 if lat_active else 0,
+      "LKAS_ANGLE_ACTIVE": 2 if lat_active else 1,
+      "ADAS_StrAnglReqVal": apply_angle,
+      "ADAS_ACIAnglTqRedcGainVal": angle_torque_gain if lat_active else 0,
+    }
 
   ret = []
   if CP.flags & HyundaiFlags.CANFD_LKA_STEER_MSG:

@@ -7,6 +7,7 @@ from opendbc.car.common.conversions import Conversions as CV
 from opendbc.car.structs import CarParams
 from opendbc.car.docs_definitions import CarHarness, CarDocs, CarParts
 from opendbc.car.fw_query_definitions import FwQueryConfig, Request, p16
+from opendbc.car.lateral import AngleSteeringLimitsVM
 
 Ecu = CarParams.Ecu
 
@@ -14,6 +15,18 @@ Ecu = CarParams.Ecu
 class CarControllerParams:
   ACCEL_MIN = -3.5 # m/s^2
   ACCEL_MAX = 2.0 # m/s^2
+
+  # Angle steering (CANFD_ANGLE_STEERING): the MDPS follows ADAS_StrAnglReqVal with up to
+  # ADAS_ACIAnglTqRedcGainVal of its torque authority. Rate limit is below the largest step seen without a fault
+  ANGLE_LIMITS: AngleSteeringLimitsVM = AngleSteeringLimitsVM(
+    175,  # deg, ADAS DRV ECU clips forwarded requests near 176 deg
+    MAX_ANGLE_RATE=2.2,  # deg/frame at 100 Hz
+  )
+  ANGLE_TORQUE_GAIN_MAX = 0.6  # stock camera requests ~0.58-0.63 while steering
+  ANGLE_TORQUE_GAIN_MIN = 0.1  # floor while the driver overrides
+  ANGLE_TORQUE_GAIN_DRIVER_BP = [150, 400]  # MDPS_StrTqSnsrVal
+  ANGLE_TORQUE_GAIN_UP = 0.004  # per frame, ~1.5 s from 0 to max
+  ANGLE_TORQUE_GAIN_DOWN = 0.02  # per frame
 
   def __init__(self, CP):
     self.STEER_DELTA_UP = 3
@@ -66,6 +79,7 @@ class HyundaiSafetyFlags(IntFlag):
   CANFD_LKA_STEER_MSG_ALT = 128
   FCEV_GAS = 256
   ALT_LIMITS_2 = 512
+  CANFD_ANGLE_STEERING = 1024
 
 
 # Hyundai/Kia/Genesis SCC (Smart Cruise Control) and steering architecture:
@@ -148,6 +162,9 @@ class HyundaiFlags(IntFlag):
   ALT_LIMITS_2 = 2 ** 26
 
   HAS_BSM = 2 ** 27  # blind spot monitoring
+
+  # The MDPS is commanded by steering angle (ADAS_StrAnglReqVal) with a torque reduction gain, not by torque
+  CANFD_ANGLE_STEERING = 2 ** 28
 
 
 @dataclass
@@ -381,6 +398,15 @@ class CAR(Platforms):
       HyundaiCarDocs("Hyundai Tucson Plug-in Hybrid 2024", "All", car_parts=CarParts.common([CarHarness.hyundai_n])),
     ],
     CarSpecs(wheelbase=2.756, steerRatio=13.7, tireStiffnessFactor=0.385),
+  )
+  HYUNDAI_SANTA_FE_5TH_GEN = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Hyundai Santa Fe (with HDA II) 2024-27", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p])),
+      HyundaiCarDocs("Hyundai Santa Fe Hybrid (with HDA II) 2024-27", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p])),
+    ],
+    # https://www.hyundainews.com/assets/documents/original/58816-2024SantaFeSpecs030524.pdf
+    CarSpecs(wheelbase=2.814, steerRatio=13.7),
+    flags=HyundaiFlags.CANFD_ANGLE_STEERING,
   )
   HYUNDAI_SANTA_CRUZ_1ST_GEN = HyundaiCanFDPlatformConfig(
     [HyundaiCarDocs("Hyundai Santa Cruz 2022-24", car_parts=CarParts.common([CarHarness.hyundai_n]))],

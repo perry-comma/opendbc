@@ -42,6 +42,10 @@
   HYUNDAI_CANFD_COMMON_RX_CHECKS(pt_bus)                                                                                                         \
   {.msg = {{0x1aa, (pt_bus), 16, 50U, .ignore_checksum = true, .max_counter = 0xffU, .ignore_quality_flag = true}, { 0 }, { 0 }}},  \
 
+// STEERING_SENSORS, for angle steering
+#define HYUNDAI_CANFD_STEERING_SENSORS_RX_CHECK(pt_bus)                                                                  \
+  {.msg = {{0x125, (pt_bus), 16, 100U, .max_counter = 0xffU, .ignore_quality_flag = true}, { 0 }, { 0 }}},  \
+
 // SCC_CONTROL (from ADAS unit or camera)
 #define HYUNDAI_CANFD_SCC_ADDR_CHECK(scc_bus)                                                                            \
   {.msg = {{0x1a0, (scc_bus), 32, 50U, .max_counter = 0xffU, .ignore_quality_flag = true}, { 0 }, { 0 }}},  \
@@ -73,6 +77,12 @@ static void hyundai_canfd_rx_hook(const CANPacket_t *msg) {
   if (msg_matches(msg, 0xeaU, pt_bus)) {
     int torque_driver_new = from_offset(GET_BYTES_LE(msg, 10, 2) & 0x1FFFU, 4095);
     update_sample(&safety.torque_driver, torque_driver_new);
+  }
+
+  // steering angle
+  if (msg_matches(msg, 0x125U, pt_bus)) {
+    int angle_meas_new = to_signed(GET_BYTES_LE(msg, 3, 2), 16);
+    update_sample(&safety.angle_meas, angle_meas_new);
   }
 
   // cruise buttons
@@ -114,6 +124,8 @@ static void hyundai_canfd_rx_hook(const CANPacket_t *msg) {
     uint32_t rr = (GET_BYTES_LE(msg, 14, 2)) & 0x3FFFU;
     safety.vehicle_moving = (fl > HYUNDAI_STANDSTILL_THRSLD) || (fr > HYUNDAI_STANDSTILL_THRSLD) ||
                      (rl > HYUNDAI_STANDSTILL_THRSLD) || (rr > HYUNDAI_STANDSTILL_THRSLD);
+    const uint32_t speed_sum = fl + fr + rl + rr;
+    UPDATE_VEHICLE_SPEED((float)speed_sum / 4.0f * 0.03125f * KPH_TO_MS);
   }
 
   // cruise state
@@ -143,16 +155,60 @@ static bool hyundai_canfd_tx_hook(const CANPacket_t *msg) {
     .has_steer_req_tolerance = true,
   };
 
+  const AngleSteeringLimits HYUNDAI_CANFD_ANGLE_STEERING_LIMITS = {
+    .max_angle = 1750,  // 175 deg
+    .angle_deg_to_can = 10.0f,
+    .frequency = 100U,
+  };
+
+  // NOTE: based off HYUNDAI_SANTA_FE_5TH_GEN to match openpilot
+  const AngleSteeringParams HYUNDAI_CANFD_ANGLE_STEERING_PARAMS = {
+    .slip_factor = -0.0005960491049949745f,  // calc_slip_factor(VM)
+    .steer_ratio = 13.7f,
+    .wheelbase = 2.814f,
+  };
+
+  // ADAS_ACIAnglTqRedcGainVal: fraction of MDPS torque used to follow the angle request, 0.004/bit
+  const uint8_t HYUNDAI_CANFD_ANGLE_MAX_TORQUE_GAIN = 150U;  // 0.6
+
   bool tx = true;
 
   // steering
-  const unsigned int steer_addr = (safety_setup.hyundai_canfd_lka_steer_msg && !safety_setup.hyundai_longitudinal) ? hyundai_canfd_get_lka_addr() : 0x12aU;
-  if (msg->addr == steer_addr) {
-    int desired_torque = from_offset((GET_BYTES_LE(msg, 5, 2) >> 1U) & 0x7FFU, 1024);
-    bool steer_req = GET_BIT(msg, 52U);
-
-    if (steer_torque_cmd_checks(desired_torque, steer_req, HYUNDAI_CANFD_STEERING_LIMITS)) {
+  if (safety_setup.hyundai_canfd_angle_steering) {
+    // only LKAS_ALT carries the angle request, torque steering is not allowed
+    if ((msg->addr == 0x50U) || (msg->addr == 0x12aU)) {
       tx = false;
+    }
+
+    if (msg->addr == 0x110U) {
+      const uint8_t lkas_angle_active = (msg->data[9] >> 4) & 0x3U;  // LKAS_ANGLE_ACTIVE: 1=inactive, 2=active
+      const bool steer_req = lkas_angle_active == 2U;
+      const int desired_angle = to_signed(((uint32_t)msg->data[11] << 6) | ((uint32_t)msg->data[10] >> 2), 14);  // ADAS_StrAnglReqVal
+      const uint8_t torque_gain = msg->data[12];  // ADAS_ACIAnglTqRedcGainVal
+
+      // the torque interface is unused
+      const int desired_torque = from_offset((GET_BYTES_LE(msg, 5, 2) >> 1U) & 0x7FFU, 1024);  // StrTqReqVal
+      const bool torque_req = ((msg->data[6] >> 4) & 0x3U) != 0U;  // ActToiSta
+
+      const bool invalid_state = (lkas_angle_active != 1U) && !steer_req;
+      const bool torque_violation = (desired_torque != 0) || torque_req;
+      const bool gain_violation = (torque_gain > HYUNDAI_CANFD_ANGLE_MAX_TORQUE_GAIN) || (!steer_req && (torque_gain != 0U));
+      const bool angle_violation = steer_angle_cmd_checks_vm(desired_angle, steer_req, HYUNDAI_CANFD_ANGLE_STEERING_LIMITS,
+                                                             HYUNDAI_CANFD_ANGLE_STEERING_PARAMS);
+
+      if (invalid_state || torque_violation || gain_violation || angle_violation) {
+        tx = false;
+      }
+    }
+  } else {
+    const unsigned int steer_addr = (safety_setup.hyundai_canfd_lka_steer_msg && !safety_setup.hyundai_longitudinal) ? hyundai_canfd_get_lka_addr() : 0x12aU;
+    if (msg->addr == steer_addr) {
+      int desired_torque = from_offset((GET_BYTES_LE(msg, 5, 2) >> 1U) & 0x7FFU, 1024);
+      bool steer_req = GET_BIT(msg, 52U);
+
+      if (steer_torque_cmd_checks(desired_torque, steer_req, HYUNDAI_CANFD_STEERING_LIMITS)) {
+        tx = false;
+      }
     }
   }
 
@@ -209,6 +265,7 @@ static bool hyundai_canfd_tx_hook(const CANPacket_t *msg) {
 static safety_config hyundai_canfd_init(uint16_t param) {
   const uint16_t HYUNDAI_PARAM_CANFD_LKA_STEER_MSG_ALT = 128;
   const uint16_t HYUNDAI_PARAM_CANFD_ALT_BUTTONS = 32;
+  const uint16_t HYUNDAI_PARAM_CANFD_ANGLE_STEERING = 1024;
 
   static const CanMsg HYUNDAI_CANFD_LKA_STEER_MSG_TX_MSGS[] = {
     HYUNDAI_CANFD_LKA_STEER_MSG_COMMON_TX_MSGS(0, 1)
@@ -257,6 +314,7 @@ static safety_config hyundai_canfd_init(uint16_t param) {
 
   safety_setup.hyundai_canfd_alt_buttons = GET_FLAG(param, HYUNDAI_PARAM_CANFD_ALT_BUTTONS);
   safety_setup.hyundai_canfd_lka_steer_msg_alt = GET_FLAG(param, HYUNDAI_PARAM_CANFD_LKA_STEER_MSG_ALT);
+  safety_setup.hyundai_canfd_angle_steering = GET_FLAG(param, HYUNDAI_PARAM_CANFD_ANGLE_STEERING);
 
   safety_config ret;
   if (safety_setup.hyundai_longitudinal) {
@@ -302,7 +360,17 @@ static safety_config hyundai_canfd_init(uint16_t param) {
         HYUNDAI_CANFD_SCC_ADDR_CHECK(1)
       };
 
-      SET_RX_CHECKS(hyundai_canfd_lka_steer_msg_rx_checks, ret);
+      static const RxCheck hyundai_canfd_lka_steer_msg_angle_rx_checks[] = {
+        HYUNDAI_CANFD_STD_BUTTONS_RX_CHECKS(1)
+        HYUNDAI_CANFD_SCC_ADDR_CHECK(1)
+        HYUNDAI_CANFD_STEERING_SENSORS_RX_CHECK(1)
+      };
+
+      if (safety_setup.hyundai_canfd_angle_steering) {
+        SET_RX_CHECKS(hyundai_canfd_lka_steer_msg_angle_rx_checks, ret);
+      } else {
+        SET_RX_CHECKS(hyundai_canfd_lka_steer_msg_rx_checks, ret);
+      }
       if (safety_setup.hyundai_canfd_lka_steer_msg_alt) {
         SET_TX_MSGS(HYUNDAI_CANFD_LKA_STEER_MSG_ALT_TX_MSGS, ret);
       } else {

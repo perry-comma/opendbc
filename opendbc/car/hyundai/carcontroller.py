@@ -1,12 +1,13 @@
 import numpy as np
 from opendbc.can import CANPacker
-from opendbc.car import Bus, DT_CTRL, make_tester_present_msg, structs
-from opendbc.car.lateral import apply_driver_steer_torque_limits, common_fault_avoidance
+from opendbc.car import Bus, DT_CTRL, make_tester_present_msg, rate_limit, structs
+from opendbc.car.lateral import apply_driver_steer_torque_limits, apply_steer_angle_limits_vm, common_fault_avoidance
 from opendbc.car.common.conversions import Conversions as CV
 from opendbc.car.hyundai import hyundaicanfd, hyundaican
 from opendbc.car.hyundai.hyundaicanfd import CanBus
 from opendbc.car.hyundai.values import HyundaiFlags, Buttons, CarControllerParams, CAR
 from opendbc.car.interfaces import CarControllerBase
+from opendbc.car.vehicle_model import VehicleModel
 
 VisualAlert = structs.CarControl.HUDControl.VisualAlert
 LongCtrlState = structs.CarControl.Actuators.LongControlState
@@ -22,6 +23,12 @@ MAX_ANGLE_CONSECUTIVE_FRAMES = 2
 # and triggers the "SCC Conditions Not Met" alert. Delaying the button send lets factory SCC disengage
 # naturally on brake press. We send ~100 ms later if it fails to do so, or if we want to cancel for another reason.
 CANCEL_BUTTON_DELAY_FRAMES = 10
+
+
+def get_safety_CP():
+  # the angle steering safety limits are based off this platform to match openpilot
+  from opendbc.car.hyundai.interface import CarInterface
+  return CarInterface.get_non_essential_params(CAR.HYUNDAI_SANTA_FE_5TH_GEN)
 
 
 def process_hud_alert(enabled, fingerprint, hud_control):
@@ -56,6 +63,13 @@ class CarController(CarControllerBase):
     self.packer = CANPacker(dbc_names[Bus.pt])
     self.angle_limit_counter = 0
 
+    self.angle_steering = bool(CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING)
+    self.apply_angle_last = 0.0
+    self.angle_torque_gain_last = 0.0
+    if self.angle_steering:
+      # Vehicle model used for lateral limiting
+      self.VM = VehicleModel(get_safety_CP())
+
     self.accel_last = 0
     self.apply_torque_last = 0
     self.car_fingerprint = CP.carFingerprint
@@ -77,6 +91,13 @@ class CarController(CarControllerBase):
 
     if not CC.latActive:
       apply_torque = 0
+
+    if self.angle_steering:
+      apply_torque = 0
+      apply_steer_req = CC.latActive
+      self.apply_angle_last = apply_steer_angle_limits_vm(actuators.steeringAngleDeg, self.apply_angle_last, CS.out.vEgoRaw,
+                                                          CS.out.steeringAngleDeg, CC.latActive, self.params, self.VM)
+      self.angle_torque_gain_last = self.get_angle_torque_gain(CS.out.steeringTorque, CC.latActive)
 
     self.apply_torque_last = apply_torque
 
@@ -120,10 +141,22 @@ class CarController(CarControllerBase):
     new_actuators = actuators.as_builder()
     new_actuators.torque = apply_torque / self.params.STEER_MAX
     new_actuators.torqueOutputCan = apply_torque
+    if self.angle_steering:
+      new_actuators.steeringAngleDeg = self.apply_angle_last
     new_actuators.accel = accel
 
     self.frame += 1
     return new_actuators, can_sends
+
+  def get_angle_torque_gain(self, driver_torque, lat_active):
+    # The MDPS applies up to this fraction of its torque to follow the angle request.
+    # Ramp it up on engage and reduce it while the driver steers, so the driver can always override
+    target = 0.0
+    if lat_active:
+      target = float(np.interp(abs(driver_torque), self.params.ANGLE_TORQUE_GAIN_DRIVER_BP,
+                               [self.params.ANGLE_TORQUE_GAIN_MAX, self.params.ANGLE_TORQUE_GAIN_MIN]))
+    gain = rate_limit(target, self.angle_torque_gain_last, -self.params.ANGLE_TORQUE_GAIN_DOWN, self.params.ANGLE_TORQUE_GAIN_UP)
+    return gain if lat_active else 0.0
 
   def create_can_msgs(self, apply_steer_req, apply_torque, torque_fault, set_speed_in_units, accel, stopping, hud_control, actuators, CS, CC):
     can_sends = []
@@ -178,7 +211,8 @@ class CarController(CarControllerBase):
     lka_steering_long = lka_steering and self.CP.openpilotLongitudinalControl
 
     # steering control
-    can_sends.extend(hyundaicanfd.create_steering_messages(self.packer, self.CP, self.CAN, CC.enabled, apply_steer_req, apply_torque))
+    can_sends.extend(hyundaicanfd.create_steering_messages(self.packer, self.CP, self.CAN, CC.enabled, apply_steer_req, apply_torque,
+                                                           self.apply_angle_last, self.angle_torque_gain_last))
 
     # prevent LFA from activating on LKA steering cars by sending "no lane lines detected" to ADAS ECU
     if self.frame % 5 == 0 and lka_steering:
