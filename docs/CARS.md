@@ -282,7 +282,7 @@
 |Subaru|Crosstrek Hybrid 2020|EyeSight Driver Assistance|[Dashcam mode](#dashcam)|
 |Subaru|Forester 2017-18|EyeSight Driver Assistance|[Dashcam mode](#dashcam)|
 |Subaru|Forester 2019-21|All|[Upstream](#upstream)|
-|Subaru|Forester 2022-24|All|[Dashcam mode](#dashcam)|
+|Subaru|Forester 2022-24|All|[Upstream](#upstream)|
 |Subaru|Forester Hybrid 2020|EyeSight Driver Assistance|[Dashcam mode](#dashcam)|
 |Subaru|Impreza 2017-19|EyeSight Driver Assistance|[Upstream](#upstream)|
 |Subaru|Impreza 2020-22|EyeSight Driver Assistance|[Upstream](#upstream)|

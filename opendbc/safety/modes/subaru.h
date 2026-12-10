@@ -109,7 +109,8 @@ static void subaru_rx_hook(const CANPacket_t *msg) {
     safety.vehicle_moving = (fr | rr | rl | fl) != 0U;
 
     // used by the angle LKAS lateral accel and jerk limits
-    UPDATE_VEHICLE_SPEED((float)(fr + rr + rl + fl) / 4.0f * 0.057f * KPH_TO_MS);
+    const uint32_t speed_sum = fr + rr + rl + fl;
+    UPDATE_VEHICLE_SPEED((float)speed_sum / 4.0f * 0.057f * KPH_TO_MS);
   }
 
   if (msg_matches(msg, MSG_SUBARU_Brake_Status, alt_main_bus)) {
