@@ -206,7 +206,7 @@ class CAR(Platforms):
   # Angle LKAS
   SUBARU_FORESTER_2022 = SubaruPlatformConfig(
     [SubaruCarDocs("Subaru Forester 2022-24", "All", car_parts=CarParts.common([CarHarness.subaru_c]))],
-    SUBARU_FORESTER.specs,
+    CarSpecs(wheelbase=2.67, steerRatio=15.2),  # steerRatio learned on 7fd1e4f3a33c1673/2022-12-04--15-09-53
     flags=SubaruFlags.LKAS_ANGLE,
   )
   SUBARU_OUTBACK_2023 = SubaruGen2PlatformConfig(
