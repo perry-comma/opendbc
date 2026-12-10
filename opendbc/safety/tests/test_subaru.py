@@ -19,6 +19,7 @@ class SubaruMsg(enum.IntEnum):
   Steering_Torque   = 0x119
   Wheel_Speeds      = 0x13a
   ES_LKAS           = 0x122
+  ES_LKAS_ANGLE     = 0x124
   ES_Distance       = 0x221
   ES_DashStatus     = 0x321
   ES_LKAS_State     = 0x322
@@ -30,16 +31,16 @@ SUBARU_ALT_BUS  = 1
 SUBARU_CAM_BUS  = 2
 
 
-def lkas_tx_msgs(alt_bus):
-  return [[SubaruMsg.ES_LKAS,           SUBARU_MAIN_BUS],
+def lkas_tx_msgs(alt_bus, lkas_msg=SubaruMsg.ES_LKAS):
+  return [[lkas_msg,                    SUBARU_MAIN_BUS],
           [SubaruMsg.ES_Distance,       alt_bus],
           [SubaruMsg.ES_DashStatus,     SUBARU_MAIN_BUS],
           [SubaruMsg.ES_LKAS_State,     SUBARU_MAIN_BUS],
           [SubaruMsg.ES_Infotainment,   SUBARU_MAIN_BUS]]
 
 
-def fwd_blacklisted_addr():
-  return {SUBARU_CAM_BUS: [SubaruMsg.ES_LKAS, SubaruMsg.ES_DashStatus, SubaruMsg.ES_LKAS_State, SubaruMsg.ES_Infotainment]}
+def fwd_blacklisted_addr(lkas_msg=SubaruMsg.ES_LKAS):
+  return {SUBARU_CAM_BUS: [lkas_msg, SubaruMsg.ES_DashStatus, SubaruMsg.ES_LKAS_State, SubaruMsg.ES_Infotainment]}
 
 
 class TestSubaruSafetyBase(common.CarSafetyTest):
@@ -51,6 +52,8 @@ class TestSubaruSafetyBase(common.CarSafetyTest):
   FWD_BLACKLISTED_ADDRS = fwd_blacklisted_addr()
 
   MAX_RT_DELTA = 940
+
+  DEG_TO_CAN = 100
 
   DRIVER_TORQUE_ALLOWANCE = 60
   DRIVER_TORQUE_FACTOR = 50
@@ -126,6 +129,7 @@ class TestSubaruGen2TorqueStockLongitudinalSafety(TestSubaruStockLongitudinalSaf
 
 class TestSubaruAngleSafetyBase(TestSubaruSafetyBase, common.AngleSteeringSafetyTest):
   STEER_ANGLE_MAX = 450
+  ES_STATUS_BUS = SUBARU_CAM_BUS
 
   LATERAL_FREQUENCY = 50
 
@@ -154,11 +158,25 @@ class TestSubaruAngleSafetyBase(TestSubaruSafetyBase, common.AngleSteeringSafety
 
   def _pcm_status_msg(self, enable):
     values = {"Cruise_Activated": enable}
-    return self.packer.make_can_msg_safety("ES_Status", self.ALT_MAIN_BUS, values)
+    return self.packer.make_can_msg_safety("ES_Status", self.ES_STATUS_BUS, values)
+
+  def test_cruise_engaged_signal(self):
+    # CruiseControl->Cruise_Activated stays 0 on angle LKAS cars, only ES_Status on its own bus engages
+    wrong_msgs = [self.packer.make_can_msg_safety("CruiseControl", self.ALT_MAIN_BUS, {"Cruise_Activated": 1})]
+    wrong_msgs += [self.packer.make_can_msg_safety("ES_Status", bus, {"Cruise_Activated": 1})
+                   for bus in (SUBARU_MAIN_BUS, SUBARU_ALT_BUS, SUBARU_CAM_BUS) if bus != self.ES_STATUS_BUS]
+    for msg in wrong_msgs:
+      self._rx(self._pcm_status_msg(False))
+      self.assertFalse(self.safety.get_controls_allowed())
+      self._rx(msg)
+      self.assertFalse(self.safety.get_controls_allowed())
+    self._rx(self._pcm_status_msg(True))
+    self.assertTrue(self.safety.get_controls_allowed())
 
   def test_angle_cmd_when_enabled(self):
     for speed in np.linspace(0, 50, 101):
       self._reset_speed_measurement(speed)
+      self.assertAlmostEqual(self.safety.get_vehicle_speed_min(), speed, delta=0.05)
       # use the decoded wheel speed, including the 1 m/s safety tolerance
       limit_speed = max(self.safety.get_vehicle_speed_min() - 1, 1)
       for sign in (-1, 1):
@@ -176,8 +194,17 @@ class TestSubaruAngleSafetyBase(TestSubaruSafetyBase, common.AngleSteeringSafety
               self.assertEqual(allowed, self._tx(self._angle_cmd_msg(angle_can / self.DEG_TO_CAN * sign, True)))
 
 
+class TestSubaruGen1AngleStockLongitudinalSafety(TestSubaruStockLongitudinalSafetyBase, TestSubaruAngleSafetyBase):
+  SAFETY_PARAM = SubaruSafetyFlags.LKAS_ANGLE
+  TX_MSGS = lkas_tx_msgs(SUBARU_MAIN_BUS, SubaruMsg.ES_LKAS_ANGLE)
+  RELAY_MALFUNCTION_ADDRS = {SUBARU_MAIN_BUS: (SubaruMsg.ES_LKAS_ANGLE, SubaruMsg.ES_DashStatus, SubaruMsg.ES_LKAS_State,
+                                               SubaruMsg.ES_Infotainment)}
+  FWD_BLACKLISTED_ADDRS = fwd_blacklisted_addr(SubaruMsg.ES_LKAS_ANGLE)
+
+
 class TestSubaruGen2AngleStockLongitudinalSafety(TestSubaruStockLongitudinalSafetyBase, TestSubaruAngleSafetyBase):
   ALT_MAIN_BUS = SUBARU_ALT_BUS
+  ES_STATUS_BUS = SUBARU_ALT_BUS
   SAFETY_PARAM = SubaruSafetyFlags.GEN2 | SubaruSafetyFlags.LKAS_ANGLE
   TX_MSGS = lkas_tx_msgs(SUBARU_ALT_BUS, SubaruMsg.ES_LKAS_ANGLE)
   RELAY_MALFUNCTION_ADDRS = {SUBARU_MAIN_BUS: (SubaruMsg.ES_LKAS_ANGLE, SubaruMsg.ES_DashStatus, SubaruMsg.ES_LKAS_State,
