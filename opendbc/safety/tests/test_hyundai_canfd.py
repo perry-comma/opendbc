@@ -10,7 +10,7 @@ from opendbc.car.lateral import get_max_angle_delta_vm, get_max_angle_vm
 from opendbc.car.structs import CarParams
 from opendbc.car.vehicle_model import VehicleModel
 import opendbc.safety.tests.common as common
-from opendbc.safety.tests.common import away_round
+from opendbc.safety.tests.common import MAX_SAMPLE_VALS, away_round
 import opendbc.safety.tests.hyundai_common as hyundai_common
 
 
@@ -267,6 +267,16 @@ class TestHyundaiCanfdLKASteeringAltAngleBase(TestHyundaiCanfdCommonBase, common
   def _vehicle_moving_msg(self, speed):
     # the standstill threshold is in raw wheel speed units
     return super()._speed_msg(speed)
+
+  def test_vehicle_speed_wheel_average(self):
+    # the angle limits use the mean of all four wheel speeds
+    for pos in ("FL", "FR", "RL", "RR"):
+      self._reset_speed_measurement(0)
+      values = {f"WHL_Spd{p}Val": 0 for p in ("FL", "FR", "RL", "RR")} | {f"WHL_Spd{pos}Val": 40 * 3.6}
+      for _ in range(MAX_SAMPLE_VALS):
+        self._rx(self.packer.make_can_msg_safety("WHEEL_SPEEDS", self.PT_BUS, values))
+      self.assertAlmostEqual(self.safety.get_vehicle_speed_min(), 10, delta=0.01)
+      self.assertAlmostEqual(self.safety.get_vehicle_speed_max(), 10, delta=0.01)
 
   # angle and jerk limits come from the vehicle model, tested below
   def test_angle_cmd_when_enabled(self):
