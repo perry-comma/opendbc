@@ -35,6 +35,13 @@ class FlexRayCarDocs(ExtraCarDocs):
 class CAR(Platforms):
   config: ExtraPlatformConfig
 
+  EXTRA_GM = ExtraPlatformConfig(
+    [
+      GMSecurityCarDocs("Chevrolet Silverado 1500 2022-26"),
+      GMSecurityCarDocs("GMC Sierra 1500 2022-26"),
+    ],
+  )
+
   EXTRA_HONDA = ExtraPlatformConfig(
     [
       CommunityCarDocs("Acura Integra 2023-25"),
