@@ -289,7 +289,7 @@ class TestCarModelBase(unittest.TestCase):
       self.skipTest("no need to check panda safety for dashcamOnly")
     if self.CP.notCar:
       self.skipTest("skipping test for notCar")
-    if self.CP.flags & ToyotaFlags.SECOC:
+    if self.CP.brand == "toyota" and self.CP.flags & ToyotaFlags.SECOC:
       self.skipTest("SecOC transmit tests require the vehicle key")
 
     controller_params = self.CP
