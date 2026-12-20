@@ -380,6 +380,7 @@ class CAR(Platforms):
       VWCarDocs("Volkswagen Golf GTI 2015-21", auto_resume=False),
       VWCarDocs("Volkswagen Golf R 2015-19"),
       VWCarDocs("Volkswagen Golf SportsVan 2015-20"),
+      VWCarDocs("Volkswagen Golf SportWagen 2016, 2019", auto_resume=False),
     ],
     VolkswagenCarSpecs(wheelbase=2.62),
     chassis_codes={"5G", "AU", "BA", "BE"},
