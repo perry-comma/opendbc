@@ -297,6 +297,10 @@ class Footnote(Enum):
     "Only available for vehicles using a gateway (J533) harness. At this time, vehicles using a camera harness " +
     "are limited to using stock ACC.",
     Column.LONGITUDINAL, docs_only=True)
+  JETTA_2024 = CarFootnote(
+    "Model-year 2024 is only supported for cars built before February 19, 2024, which use the 20-pin J533 gateway " +
+    "connector. Later 2024 builds use a 32-pin gateway connector that doesn't yet have a harness available from the comma store.",
+    Column.MODEL)
   VW_MQB_A0 = CarFootnote(
     "Model-years 2022 and beyond may have a combined CAN gateway and BCM, which is supported by openpilot " +
     "in software, but doesn't yet have a harness available from the comma store.",
@@ -408,8 +412,8 @@ class CAR(Platforms):
   )
   VOLKSWAGEN_JETTA_MK7 = VolkswagenMQBPlatformConfig(
     [
-      VWCarDocs("Volkswagen Jetta 2019-23"),
-      VWCarDocs("Volkswagen Jetta GLI 2021-23"),
+      VWCarDocs("Volkswagen Jetta 2019-24", footnotes=[Footnote.SETUP, Footnote.JETTA_2024]),
+      VWCarDocs("Volkswagen Jetta GLI 2021-24", footnotes=[Footnote.SETUP, Footnote.JETTA_2024]),
     ],
     VolkswagenCarSpecs(wheelbase=2.71),
     chassis_codes={"BU"},
