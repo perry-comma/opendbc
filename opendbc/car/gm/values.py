@@ -175,7 +175,10 @@ class CAR(Platforms):
     GMCarSpecs(wheelbase=3.75, steerRatio=16.3, tireStiffnessFactor=1.0),
   )
   CHEVROLET_EQUINOX = GMPlatformConfig(
-    [GMCarDocs("Chevrolet Equinox 2019-22")],
+    [
+      GMCarDocs("Chevrolet Equinox 2019-22"),
+      GMCarDocs("GMC Terrain 2020"),
+    ],
     GMCarSpecs(wheelbase=2.72, steerRatio=14.4, centerToFrontRatio=0.4),
   )
   CHEVROLET_TRAILBLAZER = GMPlatformConfig(
