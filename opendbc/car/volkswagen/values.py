@@ -340,7 +340,7 @@ class CAR(Platforms):
   VOLKSWAGEN_ATLAS_MK1 = VolkswagenMQBPlatformConfig(
     [
       VWCarDocs("Volkswagen Atlas 2018-23"),
-      VWCarDocs("Volkswagen Atlas Cross Sport 2020-22"),
+      VWCarDocs("Volkswagen Atlas Cross Sport 2020-23"),
       VWCarDocs("Volkswagen Teramont 2018-22"),
       VWCarDocs("Volkswagen Teramont Cross Sport 2021-22"),
       VWCarDocs("Volkswagen Teramont X 2021-22"),
