@@ -5,8 +5,9 @@ import unittest
 import itertools
 
 from opendbc.car.lateral import get_max_angle_delta_vm, get_max_angle_vm
-from opendbc.car.structs import CarParams
+from opendbc.car.structs import CarControl, CarParams
 from opendbc.car.toyota.carcontroller import get_safety_CP
+from opendbc.car.toyota.interface import CarInterface
 from opendbc.car.toyota.values import CarControllerParams, ToyotaSafetyFlags
 from opendbc.car.vehicle_model import VehicleModel
 from opendbc.safety.tests.libsafety import libsafety_py
@@ -229,6 +230,33 @@ class TestToyotaSafetyAngle(TestToyotaSafetyBase, common.AngleSteeringSafetyTest
                                      (0, max_delta_can + 1, False), (max_delta_can + 1, 0, False)):
           self.safety.set_desired_angle_last(sign * last)
           self.assertEqual(should_tx, self._tx(self._angle_cmd_msg(sign * cmd / self.DEG_TO_CAN, True)), (speed, last, cmd))
+
+  def test_controller_commands_allowed(self):
+    """Safety allows what the controller sends when engaging past the lateral accel limit, and at the limit with noisy speed"""
+    rng = random.Random(0)
+    for speed, sign in itertools.product((10, 15, 20, 30), (-1, 1)):
+      CI = CarInterface(get_safety_CP())
+      max_angle = get_max_angle_vm(speed, self.VM, self.params)
+      active_msgs = 0
+      for frame in range(400):
+        # the driver holds the wheel past the limit, then unwinds it while openpilot always asks for more
+        angle = sign * max_angle * float(np.interp(frame, [100, 200], [1.3, 0.8]))
+        noisy_speed = speed + rng.uniform(-0.1, 0.1)
+        self._rx(self._speed_msg(noisy_speed))
+        self._rx(self._angle_meas_msg(angle))
+        self.safety.set_controls_allowed(True)
+
+        CI.CS.out.vEgoRaw = noisy_speed
+        CI.CS.out.steeringAngleDeg = angle
+        CC = CarControl(enabled=True, latActive=frame > 50)
+        CC.actuators.steeringAngleDeg = sign * 300.
+        _, can_sends = CI.CC.update(CC.as_reader(), CI.CS, 0)
+        for addr, dat, bus in can_sends:
+          if addr == 0x191:
+            self.safety.set_timer(frame * 10000)
+            self.assertTrue(self._tx(libsafety_py.make_CANPacket(addr, bus, dat)), (speed, sign, frame))
+            active_msgs += dat[0] & 1
+      self.assertGreater(active_msgs, 50)
 
   # Only allow LKA msgs with no actuation
   def test_lka_steer_cmd(self):

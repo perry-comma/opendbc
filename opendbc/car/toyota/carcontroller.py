@@ -1,7 +1,8 @@
 import math
 import numpy as np
 from opendbc.car import Bus, make_tester_present_msg, rate_limit, structs, ACCELERATION_DUE_TO_GRAVITY, DT_CTRL
-from opendbc.car.lateral import apply_meas_steer_torque_limits, apply_steer_angle_limits_vm, common_fault_avoidance
+from opendbc.car.lateral import apply_meas_steer_torque_limits, apply_steer_angle_limits_vm, common_fault_avoidance, \
+                                  get_max_angle_delta_vm, get_max_angle_vm
 from opendbc.car.carlog import carlog
 from opendbc.car.common.filter_simple import FirstOrderFilter, HighPassFilter
 from opendbc.car.common.pid import PIDController
@@ -67,6 +68,7 @@ class CarController(CarControllerBase):
 
     if self.CP.steerControlType == SteerControlType.angle:
       # Vehicle model used for lateral limiting
+      self.lta_active = False
       self.VM = VehicleModel(get_safety_CP())
 
     # *** start long control state ***
@@ -131,10 +133,21 @@ class CarController(CarControllerBase):
       if self.frame % 2 == 0:
         # EPS uses the torque sensor angle to control with, offset to compensate
         apply_angle = actuators.steeringAngleDeg + CS.out.steeringAngleOffsetDeg
+        measured_angle = CS.out.steeringAngleDeg + CS.out.steeringAngleOffsetDeg
 
-        self.last_angle = apply_steer_angle_limits_vm(apply_angle, self.last_angle, CS.out.vEgoRaw,
-                                                      CS.out.steeringAngleDeg + CS.out.steeringAngleOffsetDeg,
+        # don't take over a curve beyond the lateral accel limit, safety would block the unwind
+        v_ego = max(CS.out.vEgoRaw, 1)
+        within_limits = max(abs(self.last_angle), abs(measured_angle)) < get_max_angle_vm(v_ego, self.VM, self.params)
+        lat_active = lat_active and (self.lta_active or within_limits)
+        self.lta_active = lat_active
+
+        angle_last = self.last_angle
+        self.last_angle = apply_steer_angle_limits_vm(apply_angle, angle_last, CS.out.vEgoRaw, measured_angle,
                                                       lat_active, self.params, self.VM)
+        if lat_active:
+          # the lateral accel limit can drop faster than safety's rate limit allows when speed rises
+          max_delta = min(get_max_angle_delta_vm(v_ego, self.VM, self.params), self.params.ANGLE_LIMITS.MAX_ANGLE_RATE)
+          self.last_angle = float(np.clip(self.last_angle, angle_last - max_delta, angle_last + max_delta))
 
     self.last_torque = apply_torque
 
